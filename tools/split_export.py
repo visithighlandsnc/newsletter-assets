@@ -16,16 +16,22 @@ m = json.load(open(sys.argv[1]))
 if "crops" in m:
     for c in m["crops"]:
         req = urllib.request.Request(c["url"], headers={"User-Agent": "Mozilla/5.0"})
-        im = Image.open(io.BytesIO(urllib.request.urlopen(req).read())).convert("RGB")
+        im = Image.open(io.BytesIO(urllib.request.urlopen(req).read()))
+        # keep transparency for PNG outputs; JPGs need RGB
+        im = im.convert("RGBA" if c["out"].lower().endswith(".png") else "RGB")
         W, H = im.size
         keep_h = min(H, round(W * c.get("ratio", 1.25)))
         top = round((H - keep_h) * c.get("anchor", 0.5))
         os.makedirs(os.path.dirname(c["out"]), exist_ok=True)
-        im.crop((0, top, W, top + keep_h)).save(c["out"], quality=88, optimize=True)
+        out_im = im.crop((0, top, W, top + keep_h))
+        if c["out"].lower().endswith(".png"):
+            out_im.save(c["out"], optimize=True)
+        else:
+            out_im.save(c["out"], quality=88, optimize=True)
         print("cropped", c["out"], W, keep_h)
     sys.exit(0)
 data = urllib.request.urlopen(m["url"]).read()
-im = Image.open(io.BytesIO(data)).convert("RGB")
+im = Image.open(io.BytesIO(data)).convert("RGBA")
 W, H = im.size
 scale = W / m["page_width"]
 total = sum(h for _, h in m["pages"]) * scale
