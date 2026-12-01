@@ -123,14 +123,14 @@ wreaths = card(
     "Honor local veterans at the Wreaths Across America ceremony at the Community Building. "
     "Remembrance wreaths are laid on veterans’ graves right after, as each veteran’s name is read aloud. Free.",
     "https://www.wreathsacrossamerica.org/pages/42674/Overview/?relatedId=0", "Details",
-    None, "title-wreaths.png")
+    None, "title-wreaths-v2.png")
 nye = card(
     "New Year’s Eve Skate", "Highlands Parks & Recreation",
     "Thursday, December 31 | 1pm-1am", "Kelsey-Hutchinson Founders Park | 411 Pine St",
     "Ring in 2027 on the ice at Kelsey-Hutchinson Founders Park, where the rink stays open until 1am "
     "on New Year’s Eve. Admission is $8 with or without skates.",
     "https://www.highlandsnc.org/highlands-parks-and-recreation-department/page/ice-rink", "Learn More",
-    (f"{ASSETS}/photo-iceskate.jpg", 800, 640), "title-nyeskate.png")
+    (f"{ASSETS}/photo-iceskate.jpg", 800, 640), "title-nyeskate-v2.png")
 NYD_PHOTO = PHOTO_SIZES = {}
 try:
     from PIL import Image
@@ -155,14 +155,14 @@ nyd = card(
     "Start 2027 with 70s and 80s hits from local tribute band Bascom Cootie at High Country Wine & Provisions. "
     "Tickets are required; call (828) 482-4502 to reserve.",
     "https://www.highcountrywineprovisions.com/highlands-events", "Details",
-    photo("nydconcert"), "title-nydconcert.png")
+    photo("nydconcert"), "title-nydconcert-v2.png")
 honey = card(
     "HCFF Prelude #2: Honeyjoon", "Highlands-Cashiers Film Festival",
     "Sunday, January 3 | 4pm", "Highlands Performing Arts Center | 507 Chestnut St",
     "Watch Honeyjoon, the dark comedy that won Best Narrative at the 2026 festival, as the "
     "Highlands-Cashiers Film Festival’s Prelude series continues at the PAC. Tickets are $20 plus fees.",
     "https://www.highlandsperformingarts.com/events-tickets/hcff-prelude-2-honeyjoon", "Tickets",
-    photo("honeyjoon"), "title-honeyjoon.png")
+    photo("honeyjoon"), "title-honeyjoon-v2.png")
 
 THIS_WEEK = [B[13], B[14], B[15], jingle, B[16], B[17], B[18], hearth, B[19], B[20], B[21],
              B[22], B[23], B[24], B[25], B[26], B[27], B[28], B[29]]
@@ -206,7 +206,7 @@ PREVIEW = "Christmas parade weekend in Highlands: the menorah lighting, Saturday
 out = re.sub(r'(color:#e8e2cf;">)Thanksgiving weekend.*?(</div>)', lambda m: m.group(1) + H.escape(PREVIEW, quote=False) + m.group(2), out, count=1)
 out = out.replace('alt="Highlands Chamber of Commerce Community News, Wednesday, November 25, 2026" height="394" '
                   'src="https://visithighlandsnc.github.io/newsletter-assets/2026-11-25/header-v7.png"',
-                  f'alt="Highlands Chamber of Commerce Community News, {ISSUE_LONG}" height="394" src="{ASSETS}/header-v2.png"')
+                  f'alt="Highlands Chamber of Commerce Community News, {ISSUE_LONG}" height="394" src="{ASSETS}/header-v3.png"')
 INTRO = ("*|IF:FNAME|*Hi *|FNAME|*,*|ELSE:|*Hi there,*|END:IF|* it’s Christmas parade weekend in Highlands! "
          "On Friday, light the menorahs with the Highlands Plateau Jewish Community at the Community Building. "
          "Saturday morning, find a spot on Main Street for the parade at 10am, then warm up with hot chocolate at "
