@@ -215,6 +215,10 @@ INTRO = ("*|IF:FNAME|*Hi *|FNAME|*,*|ELSE:|*Hi there,*|END:IF|* it’s Christmas
 out = re.sub(r"(<p style=\"margin:0;font-family:Georgia,serif;font-size:18px;color:#2e5940;line-height:29px;\">)\*\|IF:FNAME\|\*.*?(</p>)",
              lambda m: m.group(1) + INTRO + m.group(2), out, count=1, flags=re.S)
 
+# header PNG has a transparent bottom wave; the img background must match the cream page, not green
+out = out.replace('height:auto;border:0;background:#2e5940;font-family:Arial,sans-serif;font-size:18px;color:#f2edde;',
+                  'height:auto;border:0;background:#f2edde;font-family:Arial,sans-serif;font-size:18px;color:#2e5940;', 1)
+
 # --- Ongoing changes
 def sub1(old, new):
     global out
