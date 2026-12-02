@@ -206,7 +206,7 @@ PREVIEW = "Christmas parade weekend in Highlands: the menorah lighting, Saturday
 out = re.sub(r'(color:#e8e2cf;">)Thanksgiving weekend.*?(</div>)', lambda m: m.group(1) + H.escape(PREVIEW, quote=False) + m.group(2), out, count=1)
 out = out.replace('alt="Highlands Chamber of Commerce Community News, Wednesday, November 25, 2026" height="394" '
                   'src="https://visithighlandsnc.github.io/newsletter-assets/2026-11-25/header-v7.png"',
-                  f'alt="Highlands Chamber of Commerce Community News, {ISSUE_LONG}" height="394" src="{ASSETS}/header-v4.png"')
+                  f'alt="Highlands Chamber of Commerce Community News, {ISSUE_LONG}" height="394" src="{ASSETS}/header-v5.png"')
 INTRO = ("*|IF:FNAME|*Hi *|FNAME|*,*|ELSE:|*Hi there,*|END:IF|* it’s Christmas parade weekend in Highlands! "
          "On Friday, light the menorahs with the Highlands Plateau Jewish Community at the Community Building. "
          "Saturday morning, find a spot on Main Street for the parade at 10am, then warm up with hot chocolate at "
