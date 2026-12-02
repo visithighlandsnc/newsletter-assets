@@ -1,5 +1,6 @@
 name: Split Canva export into email images
 on:
+  workflow_dispatch:
   push:
     paths: ['incoming/*.json']
 permissions:
