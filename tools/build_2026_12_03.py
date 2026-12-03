@@ -116,6 +116,28 @@ hearth = set_comment(hearth, "Hearth & Hops Holiday Market / Saturdays through D
 frozen = set_p(B[32], "Date and time", "December 11-12 | Fri 7pm, Sat 3pm & 7pm")
 frozen = set_comment(frozen, "Frozen The Musical / December 11-12 | Fri 7pm, Sat 3pm & 7pm")
 
+
+def swap(block, old, new, count=1):
+    assert block.count(old) >= 1, old[:80]
+    return block.replace(old, new) if count == 0 else block.replace(old, new, count)
+
+
+# Madison's Dec 3 review fixes
+# Jingle Brew: the Chamber event page says the event has passed; link to WC Brew & Wine instead
+jingle = swap(jingle, "https://www.highlandschamber.org/event/jingle-brew-decking-halls-and-filling-glasses/3028/",
+              "https://www.wcbrewandwine.com/", count=0)
+# Holiday Crawl: drop "participating businesses will be announced soon"
+B[19] = swap(B[19], ' Participating businesses will <span style="white-space:nowrap;">be&nbsp;announced&nbsp;soon.</span>', '')
+B[19] = swap(B[19], 'and pick up a few gifts along the way.', 'and pick up a few gifts <span style="white-space:nowrap;">along&nbsp;the&nbsp;way.</span>')
+# Holiday Tea: website price is $85
+B[27] = swap(B[27], '<span style="white-space:nowrap;">$110&nbsp;per&nbsp;guest.</span>', '<span style="white-space:nowrap;">$85&nbsp;per&nbsp;guest.</span>')
+# Frozen: Squarespace screenshot URL (with a hidden special space) doesn't display; use the copy hosted with the issue
+frozen = re.sub(r'src="https://static1\.squarespace\.com/[^"]*Screenshot[^"]*"', f'src="{ASSETS}/photo-frozen.jpg"', frozen)
+assert "photo-frozen.jpg" in frozen
+# Sapphire Valley: link to the festival's event page, not the home page
+B[35] = swap(B[35], 'href="https://sapphirevalleyresorts.com/"',
+             'href="https://sapphirevalleyresorts.com/event/sapphire-valley-resort-holiday-festival-2/"', count=0)
+
 # --- new cards
 wreaths = card(
     "Wreaths Across America", "Friends of Wreaths Across America Highlands",
@@ -129,7 +151,7 @@ nye = card(
     "Thursday, December 31 | 1pm-1am", "Kelsey-Hutchinson Founders Park | 411 Pine St",
     "Ring in 2027 on the ice at Kelsey-Hutchinson Founders Park, where the rink stays open until 1am "
     "on New Year’s Eve. Admission is $8 with or without skates.",
-    "https://www.highlandsnc.org/highlands-parks-and-recreation-department/page/ice-rink", "Learn More",
+    "https://www.highlandschamber.org/things-to-do/outdoors/ice-skating/", "Learn More",
     (f"{ASSETS}/photo-iceskate.jpg", 800, 640), "title-nyeskate-v2.png")
 NYD_PHOTO = PHOTO_SIZES = {}
 try:
@@ -153,8 +175,8 @@ nyd = card(
     "New Year’s Day Concert", "High Country Wine & Provisions",
     "Friday, January 1 | 5-7pm", "High Country Wine & Provisions | 621 Franklin Rd",
     "Start 2027 with 70s and 80s hits from local tribute band Bascom Cootie at High Country Wine & Provisions. "
-    "Tickets are required; call (828) 482-4502 to reserve.",
-    "https://www.highcountrywineprovisions.com/highlands-events", "Details",
+    "Tickets are required.",
+    "https://www.highcountrywineprovisions.com/highlands-events", "Tickets",
     photo("nydconcert"), "title-nydconcert-v2.png")
 honey = card(
     "HCFF Prelude #2: Honeyjoon", "Highlands-Cashiers Film Festival",
@@ -208,7 +230,7 @@ out = out.replace('alt="Highlands Chamber of Commerce Community News, Wednesday,
                   'src="https://visithighlandsnc.github.io/newsletter-assets/2026-11-25/header-v7.png"',
                   f'alt="Highlands Chamber of Commerce Community News, {ISSUE_LONG}" height="394" src="{ASSETS}/header-v5.png"')
 INTRO = ("*|IF:FNAME|*Hi *|FNAME|*,*|ELSE:|*Hi there,*|END:IF|* it’s Christmas parade weekend in Highlands! "
-         "On Friday, light the menorahs with the Highlands Plateau Jewish Community at the Community Building. "
+         "On Friday, everyone is welcome to Light The Menorahs, 5pm at the Highlands Community Building. "
          "Saturday morning, find a spot on Main Street for the parade at 10am, then warm up with hot chocolate at "
          "The Bascom’s Holiday Market reception or sing carols at First Presbyterian. On Sunday, catch Papertown "
          "at the PAC to open the Film Festival’s Prelude series. Here’s everything happening&nbsp;this&nbsp;week.")
@@ -235,6 +257,14 @@ sub1('<br>Sundays | Music&nbsp;10:30am-1pm', '<br>Sundays | Music&nbsp;11am-1pm'
 sub1('<br>November 28 &amp; <span style="white-space:nowrap;">29&nbsp;|&nbsp;10am-1pm</span>\n', '')
 sub1('Second &amp; fourth <span style="white-space:nowrap;">Wednesdays&nbsp;|&nbsp;1-3pm</span>',
      '<span style="white-space:nowrap;">Wednesdays&nbsp;|&nbsp;10-11am</span>')
+# Ice rink: the Town page returns an error; use the Chamber's ice skating page
+sub1('<a href="https://www.highlandsnc.org/highlands-parks-and-recreation-department/page/ice-rink"',
+     '<a href="https://www.highlandschamber.org/things-to-do/outdoors/ice-skating/"')
+# Unfurl had no More info link
+sub1('<span style="white-space:nowrap;"><br>Sunday-Friday&nbsp;|&nbsp;9am</span>\n</p>\n',
+     '<span style="white-space:nowrap;"><br>Sunday-Friday&nbsp;|&nbsp;9am</span>\n</p>\n'
+     '<!-- EDIT: More info destination in href -->\n'
+     '<a href="https://unfurlwellnessspa.com/" style="font-family:Arial,sans-serif;font-size:12px;color:#2e5940;text-decoration:underline;">More info</a>\n')
 
 os.makedirs(f"{ROOT}/issues/{ISSUE}", exist_ok=True)
 os.makedirs(f"{ROOT}/preview", exist_ok=True)
