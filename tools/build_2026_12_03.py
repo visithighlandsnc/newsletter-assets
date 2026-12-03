@@ -134,6 +134,10 @@ B[27] = swap(B[27], '<span style="white-space:nowrap;">$110&nbsp;per&nbsp;guest.
 # Frozen: Squarespace screenshot URL (with a hidden special space) doesn't display; use the copy hosted with the issue
 frozen = re.sub(r'src="https://static1\.squarespace\.com/[^"]*Screenshot[^"]*"', f'src="{ASSETS}/photo-frozen.jpg"', frozen)
 assert "photo-frozen.jpg" in frozen
+# Holiday Tea: the flyer prints the old $110 price; use a crop without the price line
+B[27] = re.sub(r'<img alt="([^"]*)" height="\d+" src="[^"]*photo-tea\.jpg" style="([^"]*)max-width:\d+px([^"]*)" width="\d+">',
+               lambda m: f'<img alt="{m.group(1)}" height="240" src="{ASSETS}/photo-tea-noprice.jpg" style="{m.group(2)}max-width:400px{m.group(3)}" width="400">', B[27])
+assert "photo-tea-noprice.jpg" in B[27]
 # Sapphire Valley: link to the festival's event page, not the home page
 B[35] = swap(B[35], 'href="https://sapphirevalleyresorts.com/"',
              'href="https://sapphirevalleyresorts.com/event/sapphire-valley-resort-holiday-festival-2/"', count=0)
@@ -175,7 +179,7 @@ nyd = card(
     "New Year’s Day Concert", "High Country Wine & Provisions",
     "Friday, January 1 | 5-7pm", "High Country Wine & Provisions | 621 Franklin Rd",
     "Start 2027 with 70s and 80s hits from local tribute band Bascom Cootie at High Country Wine & Provisions. "
-    "Tickets are required.",
+    "Tickets are $25 per person.",
     "https://www.highcountrywineprovisions.com/highlands-events", "Tickets",
     photo("nydconcert"), "title-nydconcert-v2.png")
 honey = card(
