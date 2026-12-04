@@ -15,28 +15,28 @@ SERIF, SANS = "Georgia,'Times New Roman',serif", "Arial,Helvetica,sans-serif"
 
 INTRO_TITLE = "Holidays in Highlands"
 INTRO = [
-    "In December, you&#8217;ll find lights strung along Main Street, ice on the waterfalls after a cold snap, and plenty of reasons to plan your next&nbsp;visit.",
-    "This month, we&#8217;re sharing where to see the falls in winter, gift ideas from Highlands shops, why winter is a great time to try fly fishing, and the dates worth saving for&nbsp;2027.",
+    "Winter is the quiet season in Highlands. The trails and rivers have few visitors, and the shops on Main Street are decorated for the&nbsp;holidays.",
+    "In this issue, we look at frozen waterfalls, winter fly fishing, gifts from local shops, and the events to plan around in&nbsp;2027.",
 ]
 STORIES = [
     dict(key="waterfalls", eyebrow="A Cold Weather Walk", title="The Wonder of Winter&nbsp;Waterfalls",
-         body="After a few days below freezing, you can see icicles and layers of ice form along Dry Falls, Bridal Veil Falls, and Glen Falls while the water keeps pouring through. Here&#8217;s where to go, and how to visit&nbsp;safely.",
-         button="See the Winter Falls", url="EDIT-URL-winter-waterfalls",
+         body="After a few days below freezing, you can see ice along the edges of the falls near town, with water still running down the middle. Dry Falls and Bridal Veil Falls are both a short drive from downtown, and neither takes a hike to&nbsp;see.",
+         button="See the Falls", url="EDIT-URL-winter-waterfalls",
          img="Frozen_Dry_Falls_Always_Credit_Robert_J_Wagner__785bc05e-0bab-4635-8073-74cbf4ce8086.jpg",
          alt="Ice formations at Dry Falls near Highlands, North Carolina. Photo by Robert J. Wagner"),
     dict(key="gifts", eyebrow="Shop Main Street", title="Holiday Gifts From Highlands&nbsp;Shops",
-         body="Artisan cheese baskets, estate jewelry, a guided fly fishing trip: we sorted our favorite finds from Highlands shops by who you&#8217;re shopping&nbsp;for.",
-         button="Find the Perfect Gift", url="EDIT-URL-gift-guide",
+         body="Our holiday gift guide is sorted by the person you&#8217;re shopping for, with picks from more than 20 Highlands shops, galleries, and&nbsp;outfitters.",
+         button="Browse the Gift Guide", url="EDIT-URL-gift-guide",
          img="one_wicker_1795551a-7a9d-4f0d-b3a2-16b905e8724b.jpg",
          alt="Artisan cheeses and gift baskets at One Wicker Cheese Co. in Highlands, North Carolina"),
     dict(key="angler", eyebrow="On the River", title="The Off Season&nbsp;Angler",
-         body="Winter is a quiet time on the Cullasaja and the upper Chattooga, and a good season to learn fly fishing, with uncrowded rivers and guides who have time to work on your cast. Here&#8217;s where the trout are and how to get&nbsp;started.",
-         button="Head to the River", url="https://www.highlandschamber.org/articles/post/the-off-season-angler/",
+         body="Trout in the Cullasaja and upper Chattooga keep feeding through the winter, mostly at midday. Local guides say it&#8217;s the best season to learn, since the rivers are empty and there&#8217;s time to work on your&nbsp;cast.",
+         button="Plan a Fishing Trip", url="https://www.highlandschamber.org/articles/post/the-off-season-angler/",
          img="winter_fly_fishing_2__2bc942ad-c55e-49f9-91c9-ea378430988a.jpg",
          alt="Angler casting a fly rod in the snow near Highlands, North Carolina"),
     dict(key="2027", eyebrow="Mark Your Calendar", title="Save the Dates: Highlands in&nbsp;2027",
-         body="Highlands Biological Station turns 100, the free summer concerts start Memorial Day weekend, and the Heritage Jamboree and Porchfest share one September weekend. Here&#8217;s what to plan your next trip&nbsp;around.",
-         button="Plan Your 2027 Visit", url="EDIT-URL-2027",
+         body="Highlands Biological Station turns 100 next year. Our 2027 preview has the dates for the free summer concerts, the Motoring Festival, the Chamber Music Festival, and&nbsp;Porchfest.",
+         button="See the 2027 Dates", url="EDIT-URL-2027",
          img="Kelsey_Music_July_4__a58aae01-24f8-4b93-9f74-a7a01bd463ff.jpg",
          alt="Crowd at a summer concert in Kelsey-Hutchinson Founders Park, Highlands, North Carolina"),
 ]
@@ -54,7 +54,7 @@ PARTNERS = [
     ("landmark", "Landmark", "https://www.landmarkrg.com/"),
 ]
 MERCH = "https://highlands-chamber-of-commerce.square.site/"
-PREHEADER = "Winter waterfalls, holiday gifts from Highlands shops, off season fly fishing, and the dates to save for 2027."
+PREHEADER = "Frozen waterfalls, winter fly fishing, local gifts, and the 2027 calendar."
 
 
 def p(t, size=16, lh=25, color=FOREST, mb=14, align="left", font=SERIF, extra=""):
