@@ -88,7 +88,8 @@ if __name__ == "__main__":
     sizes["title-press.png"] = swash_title("title-press.png", "Talking About Our Town", 1040, 64, "center")
     for key, text in [("waterfalls", "The Wonder of Winter Waterfalls"),
                       ("gifts", "Holiday Gifts From Highlands Shops"),
-                      ("2027", "Save the Dates: Highlands in 2027")]:
+                      ("2027", "Save the Dates: Highlands in 2027"),
+                      ("angler", "The Off Season Angler")]:
         sizes[f"title-{key}.png"] = swash_title(f"title-{key}.png", text, 456, 48)
     for i, t in enumerate(["Top Five Luxury Spa Getaways in the Southeast", "Highland Fling", "Autumn Issue"], 1):
         sizes[f"press-{i}.png"] = press_title(f"press-{i}.png", t, 1040, 40)
