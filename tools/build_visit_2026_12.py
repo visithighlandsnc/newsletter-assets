@@ -68,6 +68,12 @@ def title_img(name, alt, w, scale, center=False):
             f'style="display:block;{al}width:{w}px;max-width:100%;height:auto;border:0;font-family:{SERIF};font-size:24px;line-height:30px;font-style:italic;color:{HEMLOCK};">')
 
 
+def press_img(i, t):
+    W, Hh = _Img.open(f"{ROOT}/visit-2026-12/press-{i}.png").size
+    return (f'<img alt="{H.escape(t)}" height="{round(Hh * 520 / W)}" src="{A}/press-{i}.png" width="520" '
+            f'style="display:block;margin:0 auto 2px;width:520px;max-width:100%;height:auto;border:0;font-family:{SERIF};font-size:19px;line-height:25px;color:{HEMLOCK};">')
+
+
 def button(label, url):
     return (f'<table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>'
             f'<td bgcolor="{OAK}" style="border-radius:22px;background:{OAK};">'
@@ -113,9 +119,9 @@ def build():
     rows.append(divider())
     press = "".join(
         f'<tr><td align="center" style="padding:0 0 16px;text-align:center;">'
-        f'<a href="{u}" style="font-family:{SERIF};font-size:19px;line-height:25px;color:{HEMLOCK};text-decoration:underline;font-style:italic;">{H.escape(t)}</a>'
-        f'<br><span style="font-family:{SANS};font-size:11px;line-height:18px;letter-spacing:2px;text-transform:uppercase;color:{OAK};font-weight:bold;">{H.escape(o)}</span></td></tr>'
-        for t, o, u in PRESS)
+        f'<a href="{u}" style="display:block;text-decoration:none;">{press_img(i, t)}</a>'
+        f'<span style="font-family:{SANS};font-size:11px;line-height:18px;letter-spacing:2px;text-transform:uppercase;color:{OAK};font-weight:bold;">{H.escape(o)}</span></td></tr>'
+        for i, (t, o, u) in enumerate(PRESS, 1))
     rows.append(f'<!-- START PRESS: Talking About Our Town -->\n<tr><td class="px" align="center" style="padding:0 56px 22px;text-align:center;">'
                 + title_img("title-press.png", "Talking About Our Town", 400, 2, True)
                 + f'<table role="presentation" align="center" cellpadding="0" cellspacing="0" width="160"><tr><td style="border-top:1px solid {SAND};font-size:0;line-height:0;height:1px;">&nbsp;</td></tr></table>'

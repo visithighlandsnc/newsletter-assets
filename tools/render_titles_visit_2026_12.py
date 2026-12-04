@@ -8,6 +8,8 @@ from PIL import Image, ImageDraw, ImageFont
 F = "/root/.claude/skills/synced/dee05582-d4e6-418f-8b67-766ee0239bf8_ac0b6d4b-ee8b-4ca4-9e26-e73273f3f5bd/visit-highlands-brand-guidelines/assets/fonts/"
 SWASH = F + "new-kansas-extraswash/NewKansasExtraSwash-LightItalic.otf"
 WHYTE = F + "abc-whyte/ABCWhyte-Regular.otf"
+OTR = F + "office-times-round/OfficeTimesRound-Regular.otf"
+HEMLOCK = (46, 89, 64)
 BG, FOREST = (242, 237, 222), (26, 46, 34)
 OUT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "visit-2026-12")
 
@@ -67,6 +69,19 @@ def lead_title(name, lead, word, width, size):
     return im.size
 
 
+def press_title(name, text, width, size):
+    """One line, centered, Office Times Round in Hemlock."""
+    font = ImageFont.truetype(OTR, size)
+    asc, desc = font.getmetrics()
+    H = round(size * 0.1) + asc + desc + round(size * 0.1)
+    im = Image.new("RGB", (width, H), BG)
+    dr = ImageDraw.Draw(im)
+    w = dr.textlength(text, font=font)
+    dr.text(((width - w) / 2, round(size * 0.1)), text, font=font, fill=HEMLOCK)
+    im.save(os.path.join(OUT, name), optimize=True)
+    return im.size
+
+
 if __name__ == "__main__":
     sizes = {}
     sizes["title-intro.png"] = lead_title("title-intro.png", "Holidays in", "Highlands", 1040, 68)
@@ -75,5 +90,7 @@ if __name__ == "__main__":
                       ("gifts", "Holiday Gifts From Highlands Shops"),
                       ("2027", "Save the Dates: Highlands in 2027")]:
         sizes[f"title-{key}.png"] = swash_title(f"title-{key}.png", text, 456, 48)
+    for i, t in enumerate(["Top Five Luxury Spa Getaways in the Southeast", "Highland Fling", "Autumn Issue"], 1):
+        sizes[f"press-{i}.png"] = press_title(f"press-{i}.png", t, 1040, 40)
     for k, v in sizes.items():
         print(k, v)
