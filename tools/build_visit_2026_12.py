@@ -120,6 +120,8 @@ def build():
                 + "".join(p(t, 17, 27, FOREST, 12, "center") for t in INTRO) + '</td></tr>')
     rows.append(divider())
     for i, s in enumerate(STORIES):
+        if i:
+            rows.append(divider())
         rows.append(story(s, i % 2 == 1))
     rows.append(divider())
     press = "".join(
@@ -148,7 +150,7 @@ def build():
                     extra="letter-spacing:2px;text-transform:uppercase;font-weight:bold;")
                 + f'<table role="presentation" align="center" cellpadding="0" cellspacing="0" width="100%">{grid}</table></td></tr>\n<!-- END PARTNERS -->')
     rows.append(f'<!-- MERCH PROMOTION --><tr><td style="padding:0;font-size:0;line-height:0;"><a href="{MERCH}"><img alt="Holiday gifts from Highlands. Shop official Highlands merchandise" '
-                f'height="188" src="{A}/merch-banner.jpg" width="600" style="display:block;width:100%;max-width:600px;height:auto;border:0;font-family:{SANS};font-size:16px;color:{HEMLOCK};"></a></td></tr>')
+                f'height="188" src="{A}/merch-banner-v2.jpg" width="600" style="display:block;width:100%;max-width:600px;height:auto;border:0;font-family:{SANS};font-size:16px;color:{HEMLOCK};"></a></td></tr>')
     foot = lambda t, mb=4: p(t, 12, 18, HEMLOCK, mb, "center", font=SANS)
     rows.append(f'<tr><td class="px" align="center" style="padding:26px 48px 26px;text-align:center;">'
                 + foot("Copyright &copy; *|CURRENT_YEAR|* *|LIST:COMPANY|*. All&nbsp;rights&nbsp;reserved.")
