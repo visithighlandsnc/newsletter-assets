@@ -1,0 +1,64 @@
+{
+ "crops": [
+  {
+   "url": "https://export-download.canva.com/XV5s8/DAHcyPXV5s8/-1/0/0001-3772288939995098662.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAQYCGKMUH7IWBH45X%2F20261204%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261204T012751Z&X-Amz-Expires=76074&X-Amz-Signature=682dcf97ff5bafe690eef9731931f24eff3522ff801929d038160a85fdd1583c&X-Amz-SignedHeaders=host%3Bx-amz-expected-bucket-owner&response-expires=Fri%2C%2004%20Dec%202026%2022%3A35%3A45%20GMT",
+   "out": "visit-2026-12/raw-p01-header.png",
+   "ratio": 100,
+   "anchor": 0
+  },
+  {
+   "url": "https://export-download.canva.com/XV5s8/DAHcyPXV5s8/-1/0/0006-3772288939995098662.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAQYCGKMUH7IWBH45X%2F20261204%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261204T012901Z&X-Amz-Expires=74250&X-Amz-Signature=4f2643d4f92c54f65c5e7e624d348445215c6641f30f0faa5532f34efabf6f42&X-Amz-SignedHeaders=host%3Bx-amz-expected-bucket-owner&response-expires=Fri%2C%2004%20Dec%202026%2022%3A06%3A31%20GMT",
+   "out": "visit-2026-12/raw-p06-press-title.png",
+   "ratio": 100,
+   "anchor": 0
+  },
+  {
+   "url": "https://export-download.canva.com/XV5s8/DAHcyPXV5s8/-1/0/0012-3772288939995098662.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAQYCGKMUH7IWBH45X%2F20261204%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261204T115521Z&X-Amz-Expires=37114&X-Amz-Signature=b13724f27e823b90a7ca5cbce729d96d3fef6a15ca619922ee0519f1f31ee4ea&X-Amz-SignedHeaders=host%3Bx-amz-expected-bucket-owner&response-expires=Fri%2C%2004%20Dec%202026%2022%3A13%3A55%20GMT",
+   "out": "visit-2026-12/raw-p12-logos.png",
+   "ratio": 100,
+   "anchor": 0
+  },
+  {
+   "url": "https://export-download.canva.com/XV5s8/DAHcyPXV5s8/-1/0/0013-3772288939995098662.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAQYCGKMUH7IWBH45X%2F20261204%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261204T005940Z&X-Amz-Expires=76200&X-Amz-Signature=7b576ed2211b3b98ca04f55c25cb295e12a77385b0638b349311a6b8200ff2b8&X-Amz-SignedHeaders=host%3Bx-amz-expected-bucket-owner&response-expires=Fri%2C%2004%20Dec%202026%2022%3A09%3A40%20GMT",
+   "out": "visit-2026-12/raw-p13-logos.png",
+   "ratio": 100,
+   "anchor": 0
+  },
+  {
+   "url": "https://export-download.canva.com/XV5s8/DAHcyPXV5s8/-1/0/0014-3772288939995098662.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAQYCGKMUH7IWBH45X%2F20261204%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261204T085406Z&X-Amz-Expires=48533&X-Amz-Signature=1fd9d168d99523554e231e9ec29b243dd40c2d65795d2d91e9eb3606b013484b&X-Amz-SignedHeaders=host%3Bx-amz-expected-bucket-owner&response-expires=Fri%2C%2004%20Dec%202026%2022%3A22%3A59%20GMT",
+   "out": "visit-2026-12/raw-p14-logos.png",
+   "ratio": 100,
+   "anchor": 0
+  },
+  {
+   "url": "https://export-download.canva.com/XV5s8/DAHcyPXV5s8/-1/0/0015-3772288939995098662.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAQYCGKMUH7IWBH45X%2F20261204%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261204T190145Z&X-Amz-Expires=14311&X-Amz-Signature=99bf294adfb42892d4160c5f64c26444b2f69725272ec5618e826a4b4c16f961&X-Amz-SignedHeaders=host%3Bx-amz-expected-bucket-owner&response-expires=Fri%2C%2004%20Dec%202026%2023%3A00%3A16%20GMT",
+   "out": "visit-2026-12/raw-p15-logos.png",
+   "ratio": 100,
+   "anchor": 0
+  },
+  {
+   "url": "https://export-download.canva.com/XV5s8/DAHcyPXV5s8/-1/0/0016-3772288939995098662.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAQYCGKMUH7IWBH45X%2F20261204%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261204T153205Z&X-Amz-Expires=25160&X-Amz-Signature=799f220b60fb9a30002f9bdef0217d7cd9bdcc10eca06d5bc3a9bfbe987432c5&X-Amz-SignedHeaders=host%3Bx-amz-expected-bucket-owner&response-expires=Fri%2C%2004%20Dec%202026%2022%3A31%3A25%20GMT",
+   "out": "visit-2026-12/raw-p16-logos.png",
+   "ratio": 100,
+   "anchor": 0
+  },
+  {
+   "url": "https://export-download.canva.com/XV5s8/DAHcyPXV5s8/-1/0/0017-3772288939995098662.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAQYCGKMUH7IWBH45X%2F20261203%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261203T223915Z&X-Amz-Expires=87407&X-Amz-Signature=454fdb94795b7161d4d98f91d100808cda68bf2404ca7251f2de6922ceb5f1a0&X-Amz-SignedHeaders=host%3Bx-amz-expected-bucket-owner&response-expires=Fri%2C%2004%20Dec%202026%2022%3A56%3A02%20GMT",
+   "out": "visit-2026-12/raw-p17-gifts.png",
+   "ratio": 100,
+   "anchor": 0
+  },
+  {
+   "url": "https://export-download.canva.com/XV5s8/DAHcyPXV5s8/-1/0/0018-3772288939995098662.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAQYCGKMUH7IWBH45X%2F20261204%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261204T181117Z&X-Amz-Expires=15764&X-Amz-Signature=8b596e1506faf261eb77c00be346b0a4d66715bfb026e117b8f734bf47839488&X-Amz-SignedHeaders=host%3Bx-amz-expected-bucket-owner&response-expires=Fri%2C%2004%20Dec%202026%2022%3A34%3A01%20GMT",
+   "out": "visit-2026-12/raw-p18-gifts.png",
+   "ratio": 100,
+   "anchor": 0
+  },
+  {
+   "url": "https://export-download.canva.com/XV5s8/DAHcyPXV5s8/-1/0/0019-3772288939995098662.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAQYCGKMUH7IWBH45X%2F20261204%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261204T162918Z&X-Amz-Expires=20663&X-Amz-Signature=2eb10ed63c9ba71e47204811537d4d033a1a1e8fe852a883d5cb94602a1f1ff7&X-Amz-SignedHeaders=host%3Bx-amz-expected-bucket-owner&response-expires=Fri%2C%2004%20Dec%202026%2022%3A13%3A41%20GMT",
+   "out": "visit-2026-12/raw-p19-footer.png",
+   "ratio": 100,
+   "anchor": 0
+  }
+ ]
+}
