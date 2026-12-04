@@ -15,27 +15,27 @@ SERIF, SANS = "Georgia,'Times New Roman',serif", "Arial,Helvetica,sans-serif"
 
 INTRO_TITLE = "Holidays in Highlands"
 INTRO = [
-    "Winter is the quiet season in Highlands. The trails and rivers have few visitors, and the shops on Main Street are decorated for the&nbsp;holidays.",
-    "In this issue, we look at frozen waterfalls, winter fly fishing, gifts from local shops, and the events to plan around in&nbsp;2027.",
+    "If you know Highlands best in summer or fall, winter is worth a trip of its own. The trails and rivers are quiet, and Main Street is dressed for the&nbsp;holidays.",
+    "This month, we&#8217;re sharing a few reasons to come back before spring, along with the dates to save for next&nbsp;year.",
 ]
 STORIES = [
     dict(key="waterfalls", eyebrow="A Cold Weather Walk", title="The Wonder of Winter&nbsp;Waterfalls",
-         body="After a few days below freezing, you can see ice along the edges of the falls near town, with water still running down the middle. Dry Falls and Bridal Veil Falls are both a short drive from downtown, and neither takes a hike to&nbsp;see.",
+         body="You may know Dry Falls and Bridal Veil Falls from a summer drive down U.S. 64. After a few days below freezing, both look completely different, with ice along the rock and water still running down the middle. Neither takes a hike to&nbsp;see.",
          button="See the Falls", url="EDIT-URL-winter-waterfalls",
          img="Frozen_Dry_Falls_Always_Credit_Robert_J_Wagner__785bc05e-0bab-4635-8073-74cbf4ce8086.jpg",
          alt="Ice formations at Dry Falls near Highlands, North Carolina. Photo by Robert J. Wagner"),
     dict(key="gifts", eyebrow="Shop Main Street", title="Holiday Gifts From Highlands&nbsp;Shops",
-         body="Our holiday gift guide is sorted by the person you&#8217;re shopping for, with picks from more than 20 Highlands shops, galleries, and&nbsp;outfitters.",
+         body="For the family and friends who love Highlands as much as you do, our gift guide has picks from more than 20 local shops, galleries, and outfitters, sorted by who you&#8217;re shopping&nbsp;for.",
          button="Browse the Gift Guide", url="EDIT-URL-gift-guide",
          img="one_wicker_1795551a-7a9d-4f0d-b3a2-16b905e8724b.jpg",
          alt="Artisan cheeses and gift baskets at One Wicker Cheese Co. in Highlands, North Carolina"),
     dict(key="angler", eyebrow="On the River", title="The Off Season&nbsp;Angler",
-         body="Trout in the Cullasaja and upper Chattooga keep feeding through the winter, mostly at midday. Local guides say it&#8217;s the best season to learn, since the rivers are empty and there&#8217;s time to work on your&nbsp;cast.",
+         body="If you&#8217;ve always meant to try fly fishing, winter is a good time to start. Trout in the Cullasaja and upper Chattooga keep feeding through the cold months, and with the rivers empty, local guides have time to work on your&nbsp;cast.",
          button="Plan a Fishing Trip", url="https://www.highlandschamber.org/articles/post/the-off-season-angler/",
          img="winter_fly_fishing_2__2bc942ad-c55e-49f9-91c9-ea378430988a.jpg",
          alt="Angler casting a fly rod in the snow near Highlands, North Carolina"),
     dict(key="2027", eyebrow="Mark Your Calendar", title="Save the Dates: Highlands in&nbsp;2027",
-         body="Highlands Biological Station turns 100 next year. Our 2027 preview has the dates for the free summer concerts, the Motoring Festival, the Chamber Music Festival, and&nbsp;Porchfest.",
+         body="Highlands Biological Station turns 100 in 2027. Our preview of the year has the dates for the summer concerts, the Motoring Festival, the Chamber Music Festival, and Porchfest, so you can plan your next visit around your&nbsp;favorites.",
          button="See the 2027 Dates", url="EDIT-URL-2027",
          img="Kelsey_Music_July_4__a58aae01-24f8-4b93-9f74-a7a01bd463ff.jpg",
          alt="Crowd at a summer concert in Kelsey-Hutchinson Founders Park, Highlands, North Carolina"),
@@ -54,7 +54,7 @@ PARTNERS = [
     ("landmark", "Landmark", "https://www.landmarkrg.com/"),
 ]
 MERCH = "https://highlands-chamber-of-commerce.square.site/"
-PREHEADER = "Frozen waterfalls, winter fly fishing, local gifts, and the 2027 calendar."
+PREHEADER = "A few reasons to come back this winter, and the dates to save for 2027."
 
 
 def p(t, size=16, lh=25, color=FOREST, mb=14, align="left", font=SERIF, extra=""):
