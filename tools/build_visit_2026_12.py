@@ -57,7 +57,7 @@ PARTNERS = [
     ("landmark", "Landmark", "https://www.landmarkrg.com/"),
 ]
 MERCH = "https://highlands-chamber-of-commerce.square.site/"
-PREHEADER = "A few reasons to come back this winter, and the dates to save for 2027."
+PREHEADER = "Frozen waterfalls, winter trout and the shops on Main Street."
 
 
 def p(t, size=16, lh=25, color=FOREST, mb=14, align="left", font=SERIF, extra=""):
@@ -180,7 +180,7 @@ Keep all Mailchimp merge tags and Outlook conditional comments.
 <meta content="IE=edge" http-equiv="X-UA-Compatible">
 <meta content="light" name="color-scheme">
 <meta content="light" name="supported-color-schemes">
-<title>Holidays in Highlands | December 2026 | Visit Highlands</title>
+<title>One More Trip Before Spring | December 2026 | Visit Highlands</title>
 <!--[if mso]><noscript><xml><o:OfficeDocumentSettings><o:PixelsPerInch>96</o:PixelsPerInch></o:OfficeDocumentSettings></xml></noscript><![endif]-->
 <style type="text/css">
 body {{ margin:0; padding:0; }}
