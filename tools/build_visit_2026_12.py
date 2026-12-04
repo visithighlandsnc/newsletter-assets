@@ -22,12 +22,12 @@ INTRO = [
 STORIES = [
     dict(key="waterfalls", eyebrow="A Cold Weather Walk", title="The Wonder of Winter&nbsp;Waterfalls",
          body="You may know Dry Falls and Bridal Veil Falls from a summer drive down U.S. 64. After a few days below freezing, both look completely different, with ice along the rock and water still running down the middle. Neither takes a hike to&nbsp;see.",
-         button="See the Falls", url="EDIT-URL-winter-waterfalls",
+         button="See the Falls", url="https://www.highlandschamber.org/articles/post/winter-wonder-waterfalls/",
          img="Frozen_Dry_Falls_Always_Credit_Robert_J_Wagner__785bc05e-0bab-4635-8073-74cbf4ce8086.jpg",
          alt="Ice formations at Dry Falls near Highlands, North Carolina. Photo by Robert J. Wagner"),
     dict(key="gifts", eyebrow="Shop Main Street", title="Holiday Gifts From Highlands&nbsp;Shops",
          body="For the family and friends who love Highlands as much as you do, our gift guide has picks from more than 20 local shops, galleries, and outfitters, sorted by who you&#8217;re shopping&nbsp;for.",
-         button="Browse the Gift Guide", url="EDIT-URL-gift-guide",
+         button="Browse the Gift Guide", url="https://www.highlandschamber.org/articles/post/holiday-gift-guide/",
          img="one_wicker_1795551a-7a9d-4f0d-b3a2-16b905e8724b.jpg",
          alt="Artisan cheeses and gift baskets at One Wicker Cheese Co. in Highlands, North Carolina"),
     dict(key="angler", eyebrow="On the River", title="The Off Season&nbsp;Angler",
@@ -37,7 +37,7 @@ STORIES = [
          alt="Angler casting a fly rod in the snow near Highlands, North Carolina"),
     dict(key="2027", eyebrow="Mark Your Calendar", title="Save the Dates: Highlands in&nbsp;2027",
          body="Highlands Biological Station turns 100 in 2027. Our preview of the year has the dates for the summer concerts, the Motoring Festival, the Chamber Music Festival, and Porchfest, so you can plan your next visit around your&nbsp;favorites.",
-         button="See the 2027 Dates", url="EDIT-URL-2027",
+         button="See the 2027 Dates", url="https://www.highlandschamber.org/articles/post/highlands-2027/",
          img="Kelsey_Music_July_4__a58aae01-24f8-4b93-9f74-a7a01bd463ff.jpg",
          alt="Crowd at a summer concert in Kelsey-Hutchinson Founders Park, Highlands, North Carolina"),
 ]
@@ -170,7 +170,6 @@ VISIT HIGHLANDS VISITOR NEWSLETTER: December 2026 (monthly)
 Copy the entire file into the Mailchimp HTML editor.
 Images: header, title images (New Kansas Swash), partner logos and merch banner are hosted at {A}/
 Story photos load from Simpleview. Everything else is live text.
-Search EDIT-URL to find the story links that still need their landing page URLs.
 Keep all Mailchimp merge tags and Outlook conditional comments.
 -->
 <html lang="en" xmlns="http://www.w3.org/1999/xhtml" xmlns:o="urn:schemas-microsoft-com:office:office">
