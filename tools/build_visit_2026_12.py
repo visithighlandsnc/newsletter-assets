@@ -46,6 +46,8 @@ PRESS = [
      "https://www.usatoday.com/story/studiog/travel/2026/11/20/top-five-luxury-spa-getaways-in-the-southeast/91004690007/"),
     ("Highland Fling", "Sophisticated Living Nashville", "https://www.sophisticatedlivingmag.com/home/nashville"),
     ("Autumn Issue", "HDG Magazine", "https://www.flipsnack.com/E8D7E5B569B/hdg-magazine-autumn-issue?p=22"),
+    ("Some of the Most Charming Weekend Getaways in America Are Hiding in These North Carolina Towns", "Ever After in the Woods",
+     "https://everafterinthewoods.com/some-of-the-most-charming-weekend-getaways-in-america-are-hiding-in-these-north-carolina-towns-95f7f913/"),
 ]
 PARTNERS = [
     ("dutchmans", "Dutchmans Casual Living", "https://dutchmanscasualliving.com/"),

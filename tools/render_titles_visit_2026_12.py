@@ -70,14 +70,19 @@ def lead_title(name, lead, word, width, size):
 
 
 def press_title(name, text, width, size):
-    """One line, centered, Office Times Round in Hemlock."""
+    """Centered Office Times Round in Hemlock, wrapping to more lines when needed."""
     font = ImageFont.truetype(OTR, size)
+    d = ImageDraw.Draw(Image.new("RGB", (10, 10)))
+    lines = wrap(text, font, width - 40, d)
     asc, desc = font.getmetrics()
-    H = round(size * 0.1) + asc + desc + round(size * 0.1)
+    line_h = round(size * 1.3)
+    top = round(size * 0.1)
+    H = top + line_h * (len(lines) - 1) + asc + desc + round(size * 0.1)
     im = Image.new("RGB", (width, H), BG)
     dr = ImageDraw.Draw(im)
-    w = dr.textlength(text, font=font)
-    dr.text(((width - w) / 2, round(size * 0.1)), text, font=font, fill=HEMLOCK)
+    for i, ln in enumerate(lines):
+        w = dr.textlength(ln, font=font)
+        dr.text(((width - w) / 2, top + i * line_h), ln, font=font, fill=HEMLOCK)
     im.save(os.path.join(OUT, name), optimize=True)
     return im.size
 
@@ -91,7 +96,8 @@ if __name__ == "__main__":
                       ("2027", "Save the Dates: Highlands in 2027"),
                       ("angler", "The Off Season Angler")]:
         sizes[f"title-{key}.png"] = swash_title(f"title-{key}.png", text, 456, 48)
-    for i, t in enumerate(["Top Five Luxury Spa Getaways in the Southeast", "Highland Fling", "Autumn Issue"], 1):
+    for i, t in enumerate(["Top Five Luxury Spa Getaways in the Southeast", "Highland Fling", "Autumn Issue",
+                              "Some of the Most Charming Weekend Getaways in America Are Hiding in These North Carolina Towns"], 1):
         sizes[f"press-{i}.png"] = press_title(f"press-{i}.png", t, 1040, 40)
     for k, v in sizes.items():
         print(k, v)
