@@ -10,7 +10,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 A = "https://visithighlandsnc.github.io/newsletter-assets/visit-2026-12"
 SV = "https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,h_560,q_80,w_560/v1/clients/highlandsnc/"
 
-NATURAL, FOREST, HEMLOCK, OAK, SAND, BG = "#f2edde", "#1a2e22", "#2e5940", "#826638", "#d4be81", "#e8e2cf"
+NATURAL, FOREST, HEMLOCK, OAK, SAND, BG = "#f2edde", "#1a2e22", "#2e5940", "#7a3320", "#dce6e4", "#2e5940"
+MIST = "#80918f"
 SERIF, SANS = "Georgia,'Times New Roman',serif", "Arial,Helvetica,sans-serif"
 
 INTRO_TITLE = "Holidays in Highlands"
@@ -89,7 +90,7 @@ def button(label, url):
 
 def divider():
     return (f'<tr><td style="padding:8px 0 30px;"><table role="presentation" align="center" cellpadding="0" cellspacing="0" width="76%">'
-            f'<tr><td style="border-top:1px solid {SAND};font-size:0;line-height:0;height:1px;">&nbsp;</td></tr></table></td></tr>')
+            f'<tr><td style="border-top:1px solid {MIST};font-size:0;line-height:0;height:1px;">&nbsp;</td></tr></table></td></tr>')
 
 
 def story(s, flip):
@@ -112,7 +113,7 @@ def story(s, flip):
 def build():
     rows = []
     rows.append(f'<tr><td style="padding:0;font-size:0;line-height:0;"><img alt="Visit Highlands, December 2026. The latest from our corner of the Blue Ridge" '
-                f'height="444" src="{A}/header.png" width="600" style="display:block;width:100%;max-width:600px;height:auto;border:0;font-family:{SANS};font-size:16px;color:{HEMLOCK};"></td></tr>')
+                f'height="444" src="{A}/header-v2.png" width="600" style="display:block;width:100%;max-width:600px;height:auto;border:0;font-family:{SANS};font-size:16px;color:{HEMLOCK};"></td></tr>')
     rows.append(f'<tr><td class="px" align="center" style="padding:14px 56px 22px;text-align:center;">'
                 + title_img("title-intro.png", INTRO_TITLE, 400, 2, True)
                 + f'<table role="presentation" align="center" cellpadding="0" cellspacing="0" width="160"><tr><td style="border-top:1px solid {SAND};font-size:0;line-height:0;height:1px;">&nbsp;</td></tr></table>'
@@ -136,7 +137,7 @@ def build():
                 + '</td></tr>\n<!-- END PRESS -->')
     cells = []
     for k, name, url in PARTNERS:
-        cells.append(f'<td class="logo" width="50%" align="center" style="padding:0;"><a href="{url}"><img alt="{H.escape(name)}" height="121" src="{A}/logo-{k}.png" width="260" '
+        cells.append(f'<td class="logo" width="50%" align="center" style="padding:0;"><a href="{url}"><img alt="{H.escape(name)}" height="121" src="{A}/logo-{k}-v2.png" width="260" '
                      f'style="display:block;width:260px;max-width:100%;height:auto;border:0;font-family:{SANS};font-size:13px;color:{FOREST};"></a></td>')
     grid = ""
     for i in range(0, len(cells), 2):
