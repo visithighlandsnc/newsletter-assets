@@ -56,6 +56,18 @@ def p(t, size=16, lh=25, color=FOREST, mb=14, align="left", font=SERIF, extra=""
     return f'<p style="margin:0 0 {mb}px;font-family:{font};font-size:{size}px;line-height:{lh}px;color:{color};text-align:{align};{extra}">{t}</p>'
 
 
+from PIL import Image as _Img
+
+
+def title_img(name, alt, w, scale, center=False):
+    W, Hh = _Img.open(f"{ROOT}/visit-2026-12/{name}").size
+    h = round(Hh * w / W)
+    alt = H.unescape(alt.replace("&nbsp;", " "))
+    al = "margin:0 auto 12px;" if center else "margin:0 0 10px -4px;"
+    return (f'<img alt="{H.escape(alt)}" height="{h}" src="{A}/{name}" width="{w}" '
+            f'style="display:block;{al}width:{w}px;max-width:100%;height:auto;border:0;font-family:{SERIF};font-size:24px;line-height:30px;font-style:italic;color:{HEMLOCK};">')
+
+
 def button(label, url):
     return (f'<table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>'
             f'<td bgcolor="{OAK}" style="border-radius:22px;background:{OAK};">'
@@ -76,7 +88,7 @@ def story(s, flip):
     gut = '<td class="gut" width="28" style="width:28px;font-size:0;line-height:0;">&nbsp;</td>'
     txt = (f'<td class="stack" valign="middle" style="padding:0;" dir="ltr">'
            + p(s["eyebrow"], 11, 16, OAK, 6, font=SANS, extra="letter-spacing:2px;text-transform:uppercase;font-weight:bold;")
-           + p(s["title"], 25, 30, HEMLOCK, 10, extra="font-style:italic;")
+           + title_img(f'title-{s["key"]}.png', s["title"], 228, 2)
            + p(s["body"], 16, 25, FOREST, 16)
            + button(s["button"], s["url"]) + '</td>')
     cells = (txt + gut + img) if flip else (img + gut + txt)
@@ -91,7 +103,7 @@ def build():
     rows.append(f'<tr><td style="padding:0;font-size:0;line-height:0;"><img alt="Visit Highlands, December 2026. The latest from our corner of the Blue Ridge" '
                 f'height="444" src="{A}/header.png" width="600" style="display:block;width:100%;max-width:600px;height:auto;border:0;font-family:{SANS};font-size:16px;color:{HEMLOCK};"></td></tr>')
     rows.append(f'<tr><td class="px" align="center" style="padding:14px 56px 22px;text-align:center;">'
-                + p(INTRO_TITLE, 28, 34, HEMLOCK, 8, "center", extra="font-style:italic;")
+                + title_img("title-intro.png", INTRO_TITLE, 400, 2, True)
                 + f'<table role="presentation" align="center" cellpadding="0" cellspacing="0" width="160"><tr><td style="border-top:1px solid {SAND};font-size:0;line-height:0;height:1px;">&nbsp;</td></tr></table>'
                 + '<div style="height:16px;line-height:16px;font-size:0;">&nbsp;</div>'
                 + "".join(p(t, 17, 27, FOREST, 12, "center") for t in INTRO) + '</td></tr>')
@@ -105,7 +117,7 @@ def build():
         f'<br><span style="font-family:{SANS};font-size:11px;line-height:18px;letter-spacing:2px;text-transform:uppercase;color:{OAK};font-weight:bold;">{H.escape(o)}</span></td></tr>'
         for t, o, u in PRESS)
     rows.append(f'<!-- START PRESS: Talking About Our Town -->\n<tr><td class="px" align="center" style="padding:0 56px 22px;text-align:center;">'
-                + p("Talking About Our Town", 26, 32, HEMLOCK, 8, "center", extra="font-style:italic;")
+                + title_img("title-press.png", "Talking About Our Town", 400, 2, True)
                 + f'<table role="presentation" align="center" cellpadding="0" cellspacing="0" width="160"><tr><td style="border-top:1px solid {SAND};font-size:0;line-height:0;height:1px;">&nbsp;</td></tr></table>'
                 + f'<div style="height:20px;line-height:20px;font-size:0;">&nbsp;</div><table role="presentation" align="center" cellpadding="0" cellspacing="0" width="100%">{press}</table>'
                 + '</td></tr>\n<!-- END PRESS -->')
@@ -140,7 +152,7 @@ def build():
 <!--
 VISIT HIGHLANDS VISITOR NEWSLETTER: December 2026 (monthly)
 Copy the entire file into the Mailchimp HTML editor.
-Images: header, partner logos and merch banner are hosted at {A}/
+Images: header, title images (New Kansas Swash), partner logos and merch banner are hosted at {A}/
 Story photos load from Simpleview. Everything else is live text.
 Search EDIT-URL to find the three story links that still need their landing page URLs.
 Keep all Mailchimp merge tags and Outlook conditional comments.
