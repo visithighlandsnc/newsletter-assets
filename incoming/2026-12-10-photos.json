@@ -1,0 +1,19 @@
+{
+ "crops": [
+  {
+   "url": "https://www.thebascom.org/images/classes/2027%20Workshops/Present%20Bo%20-%20Web%20Banner.jpg",
+   "out": "2026-12-10/photo-presentbox.jpg",
+   "ratio": 1.25
+  },
+  {
+   "url": "https://www.thebascom.org/images/classes/2026_Ceramic_Classes_and_Workshops_/Youth_Classes_/Other_mediums/watercolor_practicing_skills.jpg",
+   "out": "2026-12-10/photo-watercolor3.jpg",
+   "ratio": 1.25
+  },
+  {
+   "url": "https://images.squarespace-cdn.com/content/v1/684594f97f4281286844c905/b5f4878b-d36b-469c-94ce-46ec1fb81a5b/dest-174fc00f8e25c2302f65e8f48c6604103ebfc192-NWNVyldwC2b99YHokTHHF1TOLCs.jpg",
+   "out": "2026-12-10/photo-hmhtea.jpg",
+   "ratio": 1.25
+  }
+ ]
+}
