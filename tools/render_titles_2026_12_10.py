@@ -61,3 +61,21 @@ TITLES = {
 }
 if __name__ == "__main__":
     for n, t in TITLES.items(): print(n, render(n, t))
+
+
+def render_heading(name, text, size=72, color=OAK):
+    """Larger swash heading, e.g. the Thank You heading over the holiday graphic."""
+    font = ImageFont.truetype(SWASH.path, size)
+    d = ImageDraw.Draw(Image.new("RGB", (10, 10)))
+    tr = round(TRACK * size / 51)
+    width = d.textlength(text, font=font) + tr * (len(text) - 1)
+    bb = d.textbbox((0, 0), text, font=font)
+    pad = round(size * 0.12)
+    im = Image.new("RGB", (W, bb[3] - bb[1] + 2 * pad), BG)
+    dr = ImageDraw.Draw(im)
+    x = (W - width) / 2
+    for ch in text:
+        dr.text((x, pad - bb[1]), ch, font=font, fill=color)
+        x += dr.textlength(ch, font=font) + tr
+    im.save(os.path.join(OUT, name), optimize=True)
+    return im.size
