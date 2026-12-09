@@ -3,7 +3,7 @@ Highlands Chamber of Commerce
 
 View this email in your browser: *|ARCHIVE|*
 
-*|IF:FNAME|*Hi *|FNAME|*,*|ELSE:|*Hi there,*|END:IF|* it’s a big holiday weekend on the plateau. Friday evening, stop by Haley’s Fine Lingerie for their holiday party, then catch Frozen at the PAC (with two more shows Saturday). On Saturday, shop holiday markets at Western Carolina Brew & Wine, Sapphire Valley and the Folk School, or make hand-stamped wrapping paper at HBF Headquarters. Here’s everything happening this week.
+*|IF:FNAME|*Hi *|FNAME|*,*|ELSE:|*Hi there,*|END:IF|* if you’re making plans with family and friends over the holidays, here’s what’s happening around Highlands through Jan. 10. This week, you can join a guided hike to Ranger Falls or make your own wrapping paper or wreath at a holiday workshop.
 
 THANK YOU
 Holidays in Highlands: thank you to everyone who gave their time and energy to make the season possible: the Holiday Stroll, Light Up the Park, the Christmas Parade and the Lighting of the Menorahs.
