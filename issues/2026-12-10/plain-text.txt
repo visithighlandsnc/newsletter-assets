@@ -3,8 +3,6 @@ Highlands Chamber of Commerce
 
 View this email in your browser: *|ARCHIVE|*
 
-Frozen Dry Falls photo by Robert J. Wagner
-
 *|IF:FNAME|*Hi *|FNAME|*,*|ELSE:|*Hi there,*|END:IF|* it’s a big holiday weekend on the plateau. Friday evening, stop by Haley’s Fine Lingerie for their holiday party, then catch Frozen at the PAC (with two more shows Saturday). On Saturday, shop holiday markets at Western Carolina Brew & Wine, Sapphire Valley and the Folk School, or make hand-stamped wrapping paper at HBF Headquarters. Here’s everything happening this week.
 
 HOLIDAYS IN HIGHLANDS
