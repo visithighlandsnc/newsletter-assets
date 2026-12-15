@@ -303,14 +303,13 @@ assert PREVIEW in out
 sub1('alt="Highlands Chamber of Commerce Community News, Thursday, December 10, 2026" height="394" '
      'src="https://visithighlandsnc.github.io/newsletter-assets/2026-12-10/header-dryfalls-v2.jpg"',
      f'alt="Highlands Chamber of Commerce Community News, {ISSUE_LONG}" height="394" src="{ASSETS}/header.jpg"')
-INTRO = ("*|IF:FNAME|*Hi *|FNAME|*,*|ELSE:|*Hi there,*|END:IF|* Christmas is a week from Friday. "
-         "Thursday night, Mike Kinnebrew brings his holiday show to the PAC, and Tift Merritt plays the Salon Series at "
-         "Highlander Mountain House. On Saturday, take the kids to Breakfast with Santa at Oak Steakhouse, then stop by "
-         "the Wreaths Across America ceremony at noon. Below you’ll also find Christmas Eve services, holiday dinners "
-         "and New Year’s Eve plans through January&nbsp;17.")
+INTRO = ("*|IF:FNAME|*Hi *|FNAME|*,*|ELSE:|*Hi there,*|END:IF|* Merry almost Christmas from all of us at the "
+         "Chamber! This last week before the holiday is full of reasons to get together, from Mike Kinnebrew’s show at "
+         "the PAC on Thursday to holiday teas and Breakfast with Santa this weekend. Scroll down for Christmas Eve "
+         "services and New Year’s Eve plans through January&nbsp;17.")
 out = re.sub(r"(<p style=\"margin:0;font-family:Georgia,serif;font-size:18px;color:#2e5940;line-height:29px;\">)\*\|IF:FNAME\|\*.*?(</p>)",
              lambda m: m.group(1) + INTRO + m.group(2), out, count=1, flags=re.S)
-assert "Christmas is a week from Friday" in out
+assert "Merry almost Christmas" in out
 assert "THANK YOU" not in out
 
 
