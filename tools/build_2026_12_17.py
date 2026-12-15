@@ -249,12 +249,12 @@ THIS_WEEK = [B[18], B[19],                      # Thu 17
              B[20], hwbirds, bartram, jingle, B[21],         # Fri 18
              hearth, B[22], B[23], B[24], B[25], B[26], caroling, B[27],  # Sat 19
              tea, santa, B[28], B[29],                            # Sun 20
-             bluexmas, longest]                                   # Mon 21
+             bluexmas]                                   # Mon 21
 UPCOMING = [xmaseve, ladensack,                        # Thu 24
             madisons, hbxmas, grousexmas,                         # Fri 25
             B[30], stubbornbull, hbnye, grousenye, stubbornbuddha, trailnye,  # Thu 31
             oysters, B[31],                                       # Fri Jan 1
-            B[32], B[33], soundbath, naturalist, B[34], lino, abstract, medallions, backnblack]
+            B[32], B[33], naturalist, B[34], lino, abstract, medallions, backnblack]
 
 DIVIDER = T.DIVIDER
 up_head = re.search(r"<!-- SECTION: UPCOMING EVENTS -->.*?</tr>\n<tr>\n<td style=\"padding:22px 0 28px;\">.*?</tr>\n", last, re.S).group(0)
@@ -366,6 +366,10 @@ replace_listing("Trailborn Highlands", listing("Trailborn Highlands", [
     ("Wood Burning Cutting Boards", "Thursdays-Saturdays", "Personalize an ash cutting board. Book ahead."),
     ("Winter Cyanotype", "Daily", "Print with pressed winter greenery. Book ahead."),
 ], "https://www.trailborn.com/highlands/experiences/"))
+
+# Restorative Yoga + Sound Bath recurs on the first Monday of each month (Laurel calendar), so it goes in Ongoing
+ym = re.search(r"(<!-- START RECURRING LISTING: Yoga Highlands -->.*?)(<!-- EDIT: More info destination)", out, re.S)
+out = out[:ym.end(1)] + item("Restorative Yoga + Sound Bath", "First Monday of the month | 6pm") + out[ym.end(1):]
 
 NEW_LISTINGS = [
     listing("High Country Wine & Provisions", [("Sunday NFL on the Big Screen", "Sundays | 12-8pm")],

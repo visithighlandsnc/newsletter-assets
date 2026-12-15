@@ -11,7 +11,7 @@ from PIL import Image
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = f"{ROOT}/2026-12-17"
 CLAY = np.array([0x7A, 0x33, 0x20], float)
-PHOTO_TOP = 0.30  # share of the photo's spare height cut from the top
+PHOTO_TOP = 0.60  # share of the photo's spare height cut from the top
 
 base = Image.open(f"{OUT}/header.jpg").convert("RGB")
 W, H = base.size
