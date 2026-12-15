@@ -203,7 +203,7 @@ backnblack = card("Back-N-Black: AC/DC Tribute", "Walhalla Performing Arts Cente
                   "title-backnblack.png",
                   (SV + "Back-in-Black_F7696D9D-0230-01A1-3E6739631C0D790B_f76c8b71-d98d-d576-ca7ebe75012e8b67.jpg", 1200, 800))
 
-THIS_WEEK = [trunk, B[18], fireside, B[19],                      # Thu 17
+THIS_WEEK = [trunk, B[18], B[19],                      # Thu 17
              B[20], hwbirds, bartram, jingle, uso, B[21],         # Fri 18
              hearth, B[22], B[23], B[24], B[25], B[26], caroling, B[27],  # Sat 19
              tea, santa, B[28], B[29],                            # Sun 20

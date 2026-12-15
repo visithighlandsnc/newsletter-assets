@@ -12,7 +12,6 @@ os.makedirs(R.OUT, exist_ok=True)
 
 TITLES = {
     "title-trunkshow.png": "Fine Jewelry Trunk Show",
-    "title-fireside.png": "Fireside at The Farm: Mike Kinnebrew",
     "title-headwatersbirds.png": "Headwaters Christmas Bird Count",
     "title-bartram.png": "Third Friday Trail Workday",
     "title-uso.png": "It’s A USO Christmas",
