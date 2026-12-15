@@ -84,6 +84,8 @@ def add_photo(block, name):
 
 
 B[25] = add_photo(B[25], "photo-wreaths.jpg")
+# Headwaters Bird Alliance runs teams in the same Highlands count (its events page: Dec 18, lunch at Hudson Library)
+B[20] = set_p(B[20], "Organizer / presenter name", "Highlands Biological Station & Headwaters Bird Alliance")
 tea = set_p(B[15], "Date and time", "Sunday & Monday, December 20 & 21 | 11:30am & 3pm")
 tea = set_p(tea, "Event description",
             "Sip tea with Mrs. Claus and her North Pole friends at Highlands Bistro, with live holiday music, "
@@ -246,7 +248,7 @@ backnblack = card("Back-N-Black: AC/DC Tribute", "Walhalla Performing Arts Cente
                   (SV + "Back-in-Black_F7696D9D-0230-01A1-3E6739631C0D790B_f76c8b71-d98d-d576-ca7ebe75012e8b67.jpg", 1200, 800))
 
 THIS_WEEK = [B[18], B[19],                      # Thu 17
-             B[20], hwbirds, bartram, jingle, B[21],         # Fri 18
+             B[20], bartram, jingle, B[21],         # Fri 18
              hearth, B[22], B[23], B[24], B[25], B[26], caroling, B[27],  # Sat 19
              tea, santa, B[28], B[29],                            # Sun 20
              bluexmas]                                   # Mon 21
