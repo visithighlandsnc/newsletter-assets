@@ -5,10 +5,30 @@ Manifest (incoming/<issue>.json):
    "pages": [["header.png", 525], ["title-01.png", 56], ...]}
 Page heights are in Canva units; the export is scaled to page_width.
 """
-import json, sys, urllib.request, io, os
+import json, sys, urllib.request, urllib.error, io, os
 from PIL import Image
 
 m = json.load(open(sys.argv[1]))
+
+# Link-check mode: {"linkcheck": [urls], "out": "2026-12-17/linkcheck.json"}
+# Opens each URL like a browser would and records the final status and address.
+if "linkcheck" in m:
+    res = {}
+    for u in m["linkcheck"]:
+        req = urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
+                                                 "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36",
+                                                 "Accept": "text/html,image/*,*/*"})
+        try:
+            r = urllib.request.urlopen(req, timeout=30)
+            res[u] = {"status": r.status, "final": r.geturl(), "type": r.headers.get("Content-Type", "")}
+        except urllib.error.HTTPError as e:
+            res[u] = {"status": e.code, "final": u, "type": ""}
+        except Exception as e:
+            res[u] = {"status": "error", "final": u, "type": str(e)[:200]}
+        print(res[u]["status"], u)
+    os.makedirs(os.path.dirname(m["out"]), exist_ok=True)
+    json.dump(res, open(m["out"], "w"), indent=1)
+    sys.exit(0)
 
 # Crop mode: {"crops": [{"url": ..., "out": "2026-11-19/photo-x.jpg",
 #   "ratio": 1.25, "anchor": 0.5}]}  ratio = max height / width,
