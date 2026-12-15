@@ -1,0 +1,12 @@
+{
+ "https://www.madisonshighlands.com/": {
+  "status": 200,
+  "final": "https://www.madisonshighlands.com/",
+  "type": "text/html; charset=UTF-8"
+ },
+ "https://www.oldedwardsinn.com/restaurants-highlands-nc/hummingbird-lounge": {
+  "status": 200,
+  "final": "https://www.oldedwardsinn.com/restaurants-highlands-nc/hummingbird-lounge",
+  "type": "text/html; charset=UTF-8"
+ }
+}
