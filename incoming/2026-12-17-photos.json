@@ -1,0 +1,130 @@
+{
+ "crops": [
+  {
+   "url": "https://thelaurelmagazine.com/wp-content/uploads/2026/11/Northern-Shoveler.jpg",
+   "out": "2026-12-17/photo-headwaters.jpg",
+   "ratio": 1.0,
+   "anchor": 0.4
+  },
+  {
+   "url": "https://blueridgebartram.org/wp-content/uploads/2025/12/Volunteers-Needed-2.webp",
+   "out": "2026-12-17/photo-bartram.jpg",
+   "ratio": 1.25,
+   "anchor": 0.5
+  },
+  {
+   "url": "https://assets.simpleviewinc.com/simpleview/image/upload/c_limit,h_1200,q_75,w_1200/v1/crm/highlandsnc/IMG_3950_8CE4DB39-94ED-080B-58D0B371002E593B_8ce665a1-e4fe-a893-c64d327a18f79090.jpg",
+   "out": "2026-12-17/photo-wreaths.jpg",
+   "ratio": 1.0,
+   "anchor": 0.4
+  },
+  {
+   "url": "https://images.squarespace-cdn.com/content/v1/684594f97f4281286844c905/6d954f91-9681-4d75-80b0-45cefb647323/12.6.24-35+%281%29.jpg?format=1500w",
+   "out": "2026-12-17/photo-caroling.jpg",
+   "ratio": 0.8,
+   "anchor": 0.4
+  },
+  {
+   "url": "https://sapphirevalleyresorts.com/wp-content/uploads/2026/11/Santa-2026.jpg",
+   "out": "2026-12-17/photo-santa.jpg",
+   "ratio": 1.25,
+   "anchor": 0.3
+  },
+  {
+   "url": "https://fpchighlands.org/wp-content/uploads/2026/12/Service-of-Light-4-400x250.png",
+   "out": "2026-12-17/photo-servicelight.jpg",
+   "ratio": 1.25,
+   "anchor": 0.5
+  },
+  {
+   "url": "https://fpchighlands.org/wp-content/uploads/2026/12/Christmas-Eve-4-400x250.png",
+   "out": "2026-12-17/photo-christmaseve.jpg",
+   "ratio": 1.25,
+   "anchor": 0.5
+  },
+  {
+   "url": "https://symphony.cdn.tambourine.com/old-edwards-inn/media/oldedwardsinnandspa-restaurantshighlands-anintimatehangout-6849898c0dd37.jpg",
+   "out": "2026-12-17/photo-hb-eve.jpg",
+   "ratio": 0.8,
+   "anchor": 0.5
+  },
+  {
+   "url": "https://symphony.cdn.tambourine.com/old-edwards-inn/media/oldedwardsinnandspa-hummingbirdlounge-hero-68264413b975d.webp",
+   "out": "2026-12-17/photo-hb-xmas.jpg",
+   "ratio": 0.8,
+   "anchor": 0.5
+  },
+  {
+   "url": "https://symphony.cdn.tambourine.com/old-edwards-inn/media/oldedwardsinnandspa-menuimages-gallery-682647307eca0.webp",
+   "out": "2026-12-17/photo-hb-nye.jpg",
+   "ratio": 0.8,
+   "anchor": 0.4
+  },
+  {
+   "url": "https://symphony.cdn.tambourine.com/old-edwards-inn/media/untitled-design---2025-06-17t092259_220-resized-68516c38108b5.webp",
+   "out": "2026-12-17/photo-madisons.jpg",
+   "ratio": 0.8,
+   "anchor": 0.5
+  },
+  {
+   "url": "https://images.squarespace-cdn.com/content/v1/684594f97f4281286844c905/553e4a5b-00bd-42ed-9abf-03891856996d/12.6.24-15+%281%29.jpg?format=1500w",
+   "out": "2026-12-17/photo-grouse-xmas.jpg",
+   "ratio": 0.8,
+   "anchor": 0.4
+  },
+  {
+   "url": "https://images.squarespace-cdn.com/content/v1/684594f97f4281286844c905/827fa8db-6bd2-4bf8-babe-1e4ec6366e75/HighlanderDigital-152.jpg?format=1500w",
+   "out": "2026-12-17/photo-grouse-nye.jpg",
+   "ratio": 0.8,
+   "anchor": 0.4
+  },
+  {
+   "url": "https://images.squarespace-cdn.com/content/v1/684594f97f4281286844c905/25fe6c2d-8f12-444c-a30b-9c164a51779e/DSC02781+%283%29.jpg?format=1500w",
+   "out": "2026-12-17/photo-oysters.jpg",
+   "ratio": 0.8,
+   "anchor": 0.4
+  },
+  {
+   "url": "https://images.squarespace-cdn.com/content/v1/65abfa9d68b82037d09b8834/9a11c5bd-a9c0-474c-b75a-a82c8fcb017b/B48E0044-D83E-4138-B9CB-D0A58027D105.jpg?format=1500w",
+   "out": "2026-12-17/photo-stubbornbuddha.jpg",
+   "ratio": 0.8,
+   "anchor": 0.5
+  },
+  {
+   "url": "https://www.trailborn.com/highlands/wp-content/uploads/sites/7/2026/09/Retouched_25-11-02-HIGHLANDS-TRAILBORN-FINALS-119-copy.jpg",
+   "out": "2026-12-17/photo-trailborn-nye.jpg",
+   "ratio": 0.8,
+   "anchor": 0.5
+  },
+  {
+   "url": "https://images.squarespace-cdn.com/content/v1/654be74e1bb5524d485e5310/a2ab67b8-c269-4217-b717-eff60f901ba8/Ticketbud+Cover+Image+2_1+%2816%29.png?format=1500w",
+   "out": "2026-12-17/photo-naturalist.jpg",
+   "ratio": 1.25,
+   "anchor": 0.5
+  },
+  {
+   "url": "https://images.squarespace-cdn.com/content/v1/654be74e1bb5524d485e5310/0461d064-5125-4998-8f9e-5d5f4da4e5f2/Block+Printing+%282%29.png?format=1500w",
+   "out": "2026-12-17/photo-lino.jpg",
+   "ratio": 1.25,
+   "anchor": 0.5
+  },
+  {
+   "url": "https://www.thebascom.org/images/classes/2027%20Workshops/Chris%20Groves%20Online.jpg",
+   "out": "2026-12-17/photo-abstract.jpg",
+   "ratio": 1.0,
+   "anchor": 0.5
+  },
+  {
+   "url": "https://assets.simpleviewinc.com/simpleview/image/upload/c_limit,h_1200,q_75,w_1200/v1/crm/highlandsnc/Swingin-Medallions2_F75BE02B-E7B9-BF66-F0E9E819AB2436C7_f75fd539-ca53-ccbe-7ff6e586a34047a2.jpg",
+   "out": "2026-12-17/photo-medallions.jpg",
+   "ratio": 1.0,
+   "anchor": 0.4
+  },
+  {
+   "url": "https://assets.simpleviewinc.com/simpleview/image/upload/c_limit,h_1200,q_75,w_1200/v1/crm/highlandsnc/Back-in-Black_F7696D9D-0230-01A1-3E6739631C0D790B_f76c8b71-d98d-d576-ca7ebe75012e8b67.jpg",
+   "out": "2026-12-17/photo-backnblack.jpg",
+   "ratio": 1.0,
+   "anchor": 0.4
+  }
+ ]
+}
