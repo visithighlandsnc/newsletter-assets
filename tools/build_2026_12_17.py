@@ -390,7 +390,7 @@ GH = "https://visithighlandsnc.github.io/newsletter-assets/"
 out = re.sub(GH + r"(\d{4}-\d\d-\d\d)/(title-[^\"]+\.png)",
              lambda m: f"{ASSETS}/tr-" + (m.group(2) if m.group(1) == ISSUE else f"{m.group(1)}-{m.group(2)}"), out)
 sub1(f'src="{ASSETS}/header.jpg" style="display:block;width:100%;max-width:600px;height:auto;border:0;background:#f2edde;',
-     f'src="{ASSETS}/header.png" style="display:block;width:100%;max-width:600px;height:auto;border:0;')
+     f'src="{ASSETS}/header-clay.png" style="display:block;width:100%;max-width:600px;height:auto;border:0;')
 for key, src in {"thisweek": "9406ae7e-3715-29f4-2096-3198a3da5791", "upcoming": "56a0953c-cd97-0923-600c-01fd0e109647",
                  "ongoing": "5f2f016a-8dd9-3218-7551-618c7d4f5356"}.items():
     sub1(f"https://mcusercontent.com/5612f9987a716eb58baa95f30/images/{src}.png", f"{ASSETS}/tr-heading-{key}.png")
