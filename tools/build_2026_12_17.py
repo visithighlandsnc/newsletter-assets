@@ -39,7 +39,7 @@ PHOTOS = {
     "title-bartram.png": "photo-bartram.jpg", "title-caroling.png": "photo-caroling.jpg",
     "title-santa.png": "photo-santa.jpg", "title-bluechristmas.png": "photo-servicelight.jpg",
     "title-christmaseve.png": "photo-christmaseve.jpg", "title-ladensack.png": "photo-hb-eve.jpg",
-    "title-madisons.png": "photo-madisons.jpg", "title-hbxmas.png": "photo-hb-xmas.jpg",
+    "title-madisons.png": "photo-madisons-real.jpg", "title-hbxmas.png": "photo-hb-xmas.jpg",
     "title-grousexmas.png": "photo-grouse-xmas.jpg", "title-hbnye.png": "photo-hb-nye.jpg",
     "title-grousenye.png": "photo-grouse-nye.jpg", "title-stubbornbull.png": "photo-stubbornbull.jpg",
     "title-stubbornbuddha.png": "photo-stubbornbuddha.jpg", "title-trailbornnye.png": "photo-trailborn-nye.jpg",
@@ -148,18 +148,18 @@ ladensack = card("Christmas Eve with Lee Ladensack", "Old Edwards Inn", "Thursda
                  "Hummingbird Lounge, Old Edwards Inn | 445 Main St",
                  "Spend Christmas Eve by the fire in Old Edwards’ Hummingbird Lounge, with live music from Lee Ladensack "
                  "and holiday cocktails from the bar.",
-                 "https://www.oldedwardshospitality.com/old-edwards-inn-spa/dine/hummingbird-lounge", "Details",
+                 "https://www.oldedwardsinn.com/restaurants-highlands-nc/hummingbird-lounge", "Details",
                  "title-ladensack.png")
 madisons = card("Christmas Dinner at Madison’s", "Old Edwards Inn", "Friday, December 25 | 12-6pm",
                 "Madison’s Restaurant, Old Edwards Inn | 445 Main St",
                 "Have Christmas dinner at Madison’s for $92 per adult and $45 per child 12 and under, plus tax and "
                 "gratuity. Inn guests book first, with a limited waitlist for the public at (828) 787-2525.",
-                "https://www.oldedwardshospitality.com/madisons", "Details", "title-madisons.png")
+                "https://www.madisonshighlands.com/", "Details", "title-madisons.png")
 hbxmas = card("Christmas Day Music at the Hummingbird Lounge", "Old Edwards Inn",
               "Friday, December 25 | 12-4pm, 5-7pm & 7-9pm", "Hummingbird Lounge, Old Edwards Inn | 445 Main St",
               "Drop into the Hummingbird Lounge on Christmas Day for three sets of live music, with hot chocolate and "
               "holiday cocktails at the bar.",
-              "https://www.oldedwardshospitality.com/old-edwards-inn-spa/dine/hummingbird-lounge", "Details",
+              "https://www.oldedwardsinn.com/restaurants-highlands-nc/hummingbird-lounge", "Details",
               "title-hbxmas.png")
 grousexmas = card("Christmas Day at The Ruffed Grouse", "Highlander Mountain House", "Friday, December 25 | 1-6pm",
                   "The Ruffed Grouse Tavern | 270 Main St",
@@ -181,7 +181,7 @@ hbnye = card("New Year’s Eve at the Hummingbird Lounge", "Old Edwards Inn", "T
              "Hummingbird Lounge, Old Edwards Inn | 445 Main St",
              "Hear Daniel Ecke from 6-8:30pm and Lee Ladensack from 9pm-1am, then raise a glass at the midnight "
              "champagne toast. Dinner is served 6-9pm and the bar stays open until 1am.",
-             "https://www.oldedwardshospitality.com/old-edwards-inn-spa/dine/hummingbird-lounge", "Details",
+             "https://www.oldedwardsinn.com/restaurants-highlands-nc/hummingbird-lounge", "Details",
              "title-hbnye.png")
 grousenye = card("New Year’s Eve at The Ruffed Grouse", "Highlander Mountain House", "Thursday, December 31 | 6:30-10pm",
                  "The Ruffed Grouse Tavern | 270 Main St",
@@ -398,6 +398,10 @@ SMALL_DIVIDER = ('<tr>\n<!-- DIVIDER: short line between Ongoing listings -->\n<
 out, _n = re.subn(r"(<!-- END RECURRING LISTING: [^>]*-->)\s*(?=<!-- START RECURRING LISTING)",
                   lambda m: m.group(1) + "\n\n" + SMALL_DIVIDER + "\n", out)
 assert _n == out.count("<!-- START RECURRING LISTING") - 1, _n
+
+# --- the Hummingbird Lounge page moved (old address redirects); use the current one everywhere
+out = out.replace("https://www.oldedwardshospitality.com/old-edwards-inn-spa/dine/hummingbird-lounge",
+                  "https://www.oldedwardsinn.com/restaurants-highlands-nc/hummingbird-lounge")
 
 # --- merch banner: Gift Highlands (from Madison, Dec 15)
 sub1('<img alt="Just Landed: New Highlands merch, available online and in store." height="233" '
