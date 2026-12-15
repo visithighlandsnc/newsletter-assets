@@ -14,9 +14,15 @@ m = json.load(open(sys.argv[1]))
 #   "ratio": 1.25, "anchor": 0.5}]}  ratio = max height / width,
 #   anchor = share of the extra height cut from the top (0 top, 0.5 center).
 if "crops" in m:
+    failed = []
     for c in m["crops"]:
         req = urllib.request.Request(c["url"], headers={"User-Agent": "Mozilla/5.0"})
-        im = Image.open(io.BytesIO(urllib.request.urlopen(req).read()))
+        try:
+            im = Image.open(io.BytesIO(urllib.request.urlopen(req, timeout=60).read()))
+        except Exception as e:  # one blocked or missing image shouldn't stop the rest
+            failed.append(c["out"])
+            print("FAILED", c["out"], c["url"], e)
+            continue
         # keep transparency for PNG outputs; JPGs need RGB
         im = im.convert("RGBA" if c["out"].lower().endswith(".png") else "RGB")
         W, H = im.size
@@ -29,6 +35,7 @@ if "crops" in m:
         else:
             out_im.save(c["out"], quality=88, optimize=True)
         print("cropped", c["out"], W, keep_h)
+    print("failed:", len(failed), failed)
     sys.exit(0)
 data = urllib.request.urlopen(m["url"]).read()
 im = Image.open(io.BytesIO(data)).convert("RGBA")

@@ -126,5 +126,6 @@
    "ratio": 1.0,
    "anchor": 0.4
   }
- ]
+ ],
+ "note": "retry with per-image error handling"
 }
