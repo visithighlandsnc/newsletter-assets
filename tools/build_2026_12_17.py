@@ -53,11 +53,6 @@ tea = set_comment(tea, "A Holiday Tea / Sunday & Monday, December 20 & 21 | 11:3
 trunk = card("Fine Jewelry Trunk Show", "Wish & Shoes", "December 17-19 | 10am-5pm", "Wish & Shoes | Highlands",
              "Browse fine jewelry from the Alkimya by Shagy collection during a three-day trunk show at Wish & Shoes, "
              "just in time for holiday gifts.", "https://www.wishandshoes.com", "Details", "title-trunkshow.png")
-fireside = card("Fireside at The Farm: Mike Kinnebrew", "Old Edwards Inn", "Thursday, December 17",
-                "The Farm at Old Edwards | 336 Arnold Rd",
-                "Hear singer-songwriter Mike Kinnebrew by the fire at The Farm at Old Edwards, part of the inn’s "
-                "Fireside at The Farm series. Tickets are required.",
-                "https://oldedwardsinn.simpletix.com/", "Tickets", "title-fireside.png")
 hwbirds = card("Headwaters Christmas Bird Count", "Headwaters Bird Alliance", "Friday, December 18 | 8:30am-2pm",
                "Count areas shared on sign-up",
                "Join Headwaters Bird Alliance for its annual Christmas Bird Count, open to new and experienced birders. "
@@ -356,6 +351,18 @@ anchor = "<!-- END RECURRING LISTING: Highlands Food Pantry -->\n\n"
 if anchor not in out:
     anchor = re.search(r"<!-- END RECURRING LISTING: [^>]*Food Pantry[^>]*-->\n\n", out).group(0)
 out = out.replace(anchor, anchor + "".join(NEW_LISTINGS), 1)
+
+# --- transparent text images for dark mode (made by tools/transparent_2026_12_17.py)
+GH = "https://visithighlandsnc.github.io/newsletter-assets/"
+out = re.sub(GH + r"(\d{4}-\d\d-\d\d)/(title-[^\"]+\.png)",
+             lambda m: f"{ASSETS}/tr-" + (m.group(2) if m.group(1) == ISSUE else f"{m.group(1)}-{m.group(2)}"), out)
+sub1(f'src="{ASSETS}/header.jpg" style="display:block;width:100%;max-width:600px;height:auto;border:0;background:#f2edde;',
+     f'src="{ASSETS}/header.png" style="display:block;width:100%;max-width:600px;height:auto;border:0;')
+for key, src in {"thisweek": "9406ae7e-3715-29f4-2096-3198a3da5791", "upcoming": "56a0953c-cd97-0923-600c-01fd0e109647",
+                 "ongoing": "5f2f016a-8dd9-3218-7551-618c7d4f5356"}.items():
+    sub1(f"https://mcusercontent.com/5612f9987a716eb58baa95f30/images/{src}.png", f"{ASSETS}/tr-heading-{key}.png")
+for m in re.finditer(r'src="https://visithighlandsnc\.github\.io/newsletter-assets/(2026-12-17/[^"]+)"', out):
+    assert os.path.exists(f"{ROOT}/{m.group(1)}"), m.group(1)
 
 os.makedirs(f"{ROOT}/issues/{ISSUE}", exist_ok=True)
 open(f"{ROOT}/issues/{ISSUE}/newsletter.html", "w", encoding="utf-8").write(out)
