@@ -391,6 +391,16 @@ if anchor not in out:
     anchor = re.search(r"<!-- END RECURRING LISTING: [^>]*Food Pantry[^>]*-->\n\n", out).group(0)
 out = out.replace(anchor, anchor + "".join(NEW_LISTINGS), 1)
 
+# --- merch banner: Gift Highlands (from Madison, Dec 15)
+sub1('<img alt="Just Landed: New Highlands merch, available online and in store." height="233" '
+     'src="https://mcusercontent.com/5612f9987a716eb58baa95f30/images/b6de7b08-714d-8f99-0d7d-107b3018a8b7.jpg"',
+     f'<img alt="Gift Highlands: Highlands merch that makes the perfect Christmas gift." height="234" '
+     f'src="{ASSETS}/banner-gift-highlands.jpg"')
+_text_and_links = _text_and_links.replace(
+    '"JUST LANDED: New Highlands merch, available online and in store."',
+    '"GIFT HIGHLANDS: Highlands merch that makes the perfect Christmas gift."')
+assert "GIFT HIGHLANDS" in _text_and_links
+
 # --- transparent text images for dark mode (made by tools/transparent_2026_12_17.py)
 GH = "https://visithighlandsnc.github.io/newsletter-assets/"
 out = re.sub(GH + r"(\d{4}-\d\d-\d\d)/(title-[^\"]+\.png)",
