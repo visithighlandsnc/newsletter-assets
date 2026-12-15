@@ -47,6 +47,7 @@ tea = set_p(B[15], "Date and time", "Sunday & Monday, December 20 & 21 | 11:30am
 tea = set_p(tea, "Event description",
             "Sip tea with Mrs. Claus and her North Pole friends at Highlands Bistro, with live holiday music, "
             "storytelling and a three-tier afternoon tea from The Kitchen. Seating is limited to 40 guests per show.")
+tea = set_p(tea, "Organizer / presenter name", "Highlands Bistro")
 tea = set_comment(tea, "A Holiday Tea / Sunday & Monday, December 20 & 21 | 11:30am & 3pm")
 
 # --- new cards: This Week
@@ -198,14 +199,14 @@ backnblack = card("Back-N-Black: AC/DC Tribute", "Walhalla Performing Arts Cente
                   "title-backnblack.png",
                   (SV + "Back-in-Black_F7696D9D-0230-01A1-3E6739631C0D790B_f76c8b71-d98d-d576-ca7ebe75012e8b67.jpg", 1200, 800))
 
-THIS_WEEK = [trunk, B[18], B[19],                      # Thu 17
-             B[20], hwbirds, bartram, jingle, uso, B[21],         # Fri 18
+THIS_WEEK = [B[18], B[19],                      # Thu 17
+             B[20], hwbirds, bartram, jingle, B[21],         # Fri 18
              hearth, B[22], B[23], B[24], B[25], B[26], caroling, B[27],  # Sat 19
              tea, santa, B[28], B[29],                            # Sun 20
              bluexmas, longest]                                   # Mon 21
-UPCOMING = [xmaseve, greystone, ladensack,                        # Thu 24
+UPCOMING = [xmaseve, ladensack,                        # Thu 24
             madisons, hbxmas, grousexmas,                         # Fri 25
-            B[30], moondance, verandah, hbnye, grousenye, paoletti, stubborn, trailnye,  # Thu 31
+            B[30], hbnye, grousenye, stubborn, trailnye,  # Thu 31
             oysters, B[31],                                       # Fri Jan 1
             B[32], B[33], soundbath, naturalist, B[34], lino, abstract, medallions, backnblack]
 
@@ -254,13 +255,14 @@ assert PREVIEW in out
 sub1('alt="Highlands Chamber of Commerce Community News, Thursday, December 10, 2026" height="394" '
      'src="https://visithighlandsnc.github.io/newsletter-assets/2026-12-10/header-dryfalls-v2.jpg"',
      f'alt="Highlands Chamber of Commerce Community News, {ISSUE_LONG}" height="394" src="{ASSETS}/header.jpg"')
-INTRO = ("*|IF:FNAME|*Hi *|FNAME|*,*|ELSE:|*Hi there,*|END:IF|* Christmas is a week away, and there’s plenty to "
-         "fill it. Hear Mike Kinnebrew at the PAC or Tift Merritt at Highlander Mountain House on Thursday, count birds "
-         "on Friday morning, and bring the kids to Breakfast with Santa on Saturday. You’ll also find Christmas Eve "
-         "services, holiday dinners and New Year’s Eve plans through Jan.&nbsp;17.")
+INTRO = ("*|IF:FNAME|*Hi *|FNAME|*,*|ELSE:|*Hi there,*|END:IF|* Christmas is a week from Friday. "
+         "Thursday night, Mike Kinnebrew brings his holiday show to the PAC, and Tift Merritt plays the Salon Series at "
+         "Highlander Mountain House. On Saturday, take the kids to Breakfast with Santa at Oak Steakhouse, then stop by "
+         "the Wreaths Across America ceremony at noon. Below you’ll also find Christmas Eve services, holiday dinners "
+         "and New Year’s Eve plans through Jan.&nbsp;17.")
 out = re.sub(r"(<p style=\"margin:0;font-family:Georgia,serif;font-size:18px;color:#2e5940;line-height:29px;\">)\*\|IF:FNAME\|\*.*?(</p>)",
              lambda m: m.group(1) + INTRO + m.group(2), out, count=1, flags=re.S)
-assert "Christmas is a week away" in out
+assert "Christmas is a week from Friday" in out
 assert "THANK YOU" not in out
 
 
@@ -322,30 +324,15 @@ replace_listing("Trailborn Highlands", listing("Trailborn Highlands", [
 NEW_LISTINGS = [
     listing("High Country Wine & Provisions", [("Sunday NFL on the Big Screen", "Sundays | 12-8pm")],
             "https://www.highcountrywineprovisions.com/highlands-events"),
-    listing("The Bookworm", [("Used Bookstore", "Tuesdays-Saturdays | 11am-4pm",
+    listing("Hudson Library Foundation", [("The Bookworm Used Bookstore", "Tuesdays-Saturdays | 11am-4pm",
                               "All proceeds support Hudson Library.")], "https://www.facebook.com/bookwormhighlands"),
     listing("Spruce Interiors", [("Tuesday Tiles on the Terrace", "Tuesdays | 5pm", "Open play with refreshments. Sign up ahead.")],
             "https://tickets.signupgenius.com/#/wizard/org/org_2yf/events/evt_1sb"),
     listing("Highlands Plateau Greenway", [("Volunteer Work Day", "Third Saturdays | 9am",
                                             "December 19 and January 16. Meet at the Recreation Park; sign up ahead.")],
             "https://www.highlandsgreenway.com/"),
-    listing("The Vineyard at High Holly", [("Live Music", "Fridays | 3-6pm"), ("Live Music", "Saturdays & Sundays | 2-5pm")],
-            "https://www.thevineyardathighholly.com/calendar-1"),
-    listing("Fusion Yoga and Wellness, Cashiers", [("Weekday Classes", "Mondays-Fridays | 9am, 10:30am & 5:30pm",
-                                                    "Warm flow, gentle, vinyasa and mobility classes.")],
-            "https://www.fusionyogaandwellness.com/schedule"),
     listing("Brookings Anglers, Cashiers", [("Live Music at the Blue Line Bar", "Saturdays | 3-5pm")],
             "https://brookingsonline.com/pages/blue-line-bar"),
-    listing("Cashiers Celtic Table", [("Live Music", "Wednesdays | 5-9pm")], "https://cashiersceltictable.com/"),
-    listing("Albert-Carlton Community Library, Cashiers", [
-        ("Community Jam Session", "Second & fourth Sundays | 2-4pm", "All instruments and skill levels."),
-        ("Dementia Caregivers Support Group", "Second & fourth Thursdays | 3-4:30pm"),
-    ], "https://fontanalib.org/events/community-music-jam-session-0"),
-    listing("Cashiers Quilters", [("Quilting", "Thursdays | 11:30am", "Lunch, then quilting at St. Jude’s Catholic Church.")],
-            "http://cashiersquilters.com/"),
-    listing("Church of the Good Shepherd, Cashiers", [("Bazaar Barn", "Fridays & Saturdays | 10am-2pm",
-                                                       "Resale of donated home furnishings.")],
-            "https://goodshepherdofcashiers.com/bazaar-barn"),
 ]
 anchor = "<!-- END RECURRING LISTING: Highlands Food Pantry -->\n\n"
 if anchor not in out:

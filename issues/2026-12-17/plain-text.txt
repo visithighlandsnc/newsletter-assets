@@ -3,21 +3,12 @@ Highlands Chamber of Commerce
 
 View this email in your browser: *|ARCHIVE|*
 
-*|IF:FNAME|*Hi *|FNAME|*,*|ELSE:|*Hi there,*|END:IF|* Christmas is a week away, and there’s plenty to fill it. Hear Mike Kinnebrew at the PAC or Tift Merritt at Highlander Mountain House on Thursday, count birds on Friday morning, and bring the kids to Breakfast with Santa on Saturday. You’ll also find Christmas Eve services, holiday dinners and New Year’s Eve plans through Jan. 17.
+*|IF:FNAME|*Hi *|FNAME|*,*|ELSE:|*Hi there,*|END:IF|* Christmas is a week from Friday. Thursday night, Mike Kinnebrew brings his holiday show to the PAC, and Tift Merritt plays the Salon Series at Highlander Mountain House. On Saturday, take the kids to Breakfast with Santa at Oak Steakhouse, then stop by the Wreaths Across America ceremony at noon. Below you’ll also find Christmas Eve services, holiday dinners and New Year’s Eve plans through Jan. 17.
 
 
 ========================================
 THIS WEEK IN HIGHLANDS
 ========================================
-
-FINE JEWELRY TRUNK SHOW
-Wish & Shoes
-December 17-19 | 10am-5pm
-Wish & Shoes | Highlands
-
-Browse fine jewelry from the Alkimya by Shagy collection during a three-day trunk show at Wish & Shoes, just in time for holiday gifts.
-Details: https://www.wishandshoes.com
-
 
 A HIGHLANDS CHRISTMAS WITH MIKE KINNEBREW
 Highlands Performing Arts Center
@@ -71,15 +62,6 @@ Western Carolina Brew and Wine | 454 Carolina Way
 
 Western Carolina Brew & Wine is decked out for Christmas. Stop in on a Friday evening for seasonal brews, holiday wine pours and a glass of bubbly under the lights.
 Learn More: https://www.wcbrewandwine.com/
-
-
-IT’S A USO CHRISTMAS
-Overlook Theatre Company
-December 18-19 | 7pm
-Smoky Mountain Center for the Performing Arts | 1028 Georgia Rd, Franklin
-
-Watch the Overlook Theatre Company recreate a World War II USO holiday show, with entertainers bringing Christmas cheer to soldiers far from home. Tickets are $15 in advance or $18 at the door.
-Tickets: https://www.smokymountainarts.com/event-details/its-a-uso-christmas-1
 
 
 SAMANTHA FISH: SHAKE ’EM ON DOWN TOUR
@@ -162,7 +144,7 @@ Sing karaoke favorites and Christmas Carols with neighbors at Western Carolina B
 
 
 A HOLIDAY TEA
-Scott Daniel Presents
+Highlands Bistro
 Sunday & Monday, December 20 & 21 | 11:30am & 3pm
 Highlands Bistro | 462 Dillard Rd
 
@@ -228,15 +210,6 @@ Celebrate Christmas Eve at First Presbyterian Church, beginning with a harp prel
 Details: https://fpchighlands.org/latest-news/
 
 
-HOLIDAY DINNERS AT THE GREYSTONE INN
-The Greystone Inn
-December 24, 25 & 31 | 5-9pm
-The Greystone Inn | 220 Greystone Ln, Lake Toxaway
-
-Celebrate with special holiday menus at The Greystone Inn on Christmas Eve, Christmas Day and New Year’s Eve, plus Christmas Day brunch from 8am-2pm. Reservations required at (828) 966-4700.
-Details: https://greystoneinn.com
-
-
 CHRISTMAS EVE WITH LEE LADENSACK
 Old Edwards Inn
 Thursday, December 24 | 6-10pm
@@ -282,24 +255,6 @@ Ring in 2027 on the ice at Kelsey-Hutchinson Founders Park, where the rink stays
 Learn More: https://www.highlandschamber.org/things-to-do/outdoors/ice-skating/
 
 
-NEW YEAR’S EVE CHAMPAGNE TASTING
-Moondance Market & Wine Bar
-Thursday, December 31 | 5-7pm
-Moondance Market & Wine Bar | 54 Blue Ridge Rd, Lake Toxaway
-
-Toast the end of 2026 at a New Year’s Eve champagne tasting at Moondance Market & Wine Bar in Lake Toxaway.
-Details: https://moondance-market.com
-
-
-NEW YEAR’S EVE AT ON THE VERANDAH
-On the Verandah
-Thursday, December 31 | 5:30-9pm
-On the Verandah | 1536 Franklin Rd
-
-Ring in 2027 with a fixed menu New Year’s Eve dinner overlooking Lake Sequoyah at On the Verandah. Call (828) 526-2338 to reserve.
-Directions: https://www.google.com/maps/search/?api=1&query=On+the+Verandah+1536+Franklin+Rd+Highlands+NC
-
-
 NEW YEAR’S EVE AT THE HUMMINGBIRD LOUNGE
 Old Edwards Inn
 Thursday, December 31 | 6pm-1am
@@ -316,15 +271,6 @@ The Ruffed Grouse Tavern | 270 Main St
 
 Ring in 2027 with a $125 prix fixe dinner at The Ruffed Grouse Tavern, with optional wine pairings and a live band starting around 8pm.
 Details: https://www.highlandermountainhouse.com/holiday
-
-
-NEW YEAR’S EVE AT RISTORANTE PAOLETTI
-Ristorante Paoletti
-Thursday, December 31
-Ristorante Paoletti | 440 Main St
-
-Celebrate New Year’s Eve at Paoletti with a special prix fixe menu, live music and dancing. Call (828) 526-4906 to reserve.
-Details: https://paolettis.com
 
 
 NEW YEAR’S EVE AT THE STUBBORN BULL & BUDDHA
@@ -616,8 +562,8 @@ Sunday NFL on the Big Screen
   Sundays | 12-8pm
 More info: https://www.highcountrywineprovisions.com/highlands-events
 
-THE BOOKWORM
-Used Bookstore
+HUDSON LIBRARY FOUNDATION
+The Bookworm Used Bookstore
   Tuesdays-Saturdays | 11am-4pm
   All proceeds support
   Hudson Library.
@@ -638,57 +584,10 @@ Volunteer Work Day
   sign up ahead.
 More info: https://www.highlandsgreenway.com/
 
-THE VINEYARD AT HIGH HOLLY
-Live Music
-  Fridays | 3-6pm
-Live Music
-  Saturdays &
-  Sundays | 2-5pm
-More info: https://www.thevineyardathighholly.com/calendar-1
-
-FUSION YOGA AND WELLNESS, CASHIERS
-Weekday Classes
-  Mondays-Fridays | 9am,
-  10:30am & 5:30pm
-  Warm flow, gentle, vinyasa and
-  mobility classes.
-More info: https://www.fusionyogaandwellness.com/schedule
-
 BROOKINGS ANGLERS, CASHIERS
 Live Music at the Blue Line Bar
   Saturdays | 3-5pm
 More info: https://brookingsonline.com/pages/blue-line-bar
-
-CASHIERS CELTIC TABLE
-Live Music
-  Wednesdays | 5-9pm
-More info: https://cashiersceltictable.com/
-
-ALBERT-CARLTON COMMUNITY LIBRARY, CASHIERS
-Community Jam Session
-  Second & fourth
-  Sundays | 2-4pm
-  All instruments and
-  skill levels.
-Dementia Caregivers Support Group
-  Second & fourth
-  Thursdays | 3-4:30pm
-More info: https://fontanalib.org/events/community-music-jam-session-0
-
-CASHIERS QUILTERS
-Quilting
-  Thursdays | 11:30am
-  Lunch, then quilting at St. Jude’s
-  Catholic Church.
-More info: http://cashiersquilters.com/
-
-CHURCH OF THE GOOD SHEPHERD, CASHIERS
-Bazaar Barn
-  Fridays &
-  Saturdays | 10am-2pm
-  Resale of donated
-  home furnishings.
-More info: https://goodshepherdofcashiers.com/bazaar-barn
 
 
 ========================================
