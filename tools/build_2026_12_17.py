@@ -390,6 +390,15 @@ if anchor not in out:
     anchor = re.search(r"<!-- END RECURRING LISTING: [^>]*Food Pantry[^>]*-->\n\n", out).group(0)
 out = out.replace(anchor, anchor + "".join(NEW_LISTINGS), 1)
 
+# --- small divider between Ongoing listings (Madison, Dec 15)
+SMALL_DIVIDER = ('<tr>\n<!-- DIVIDER: short line between Ongoing listings -->\n<td style="padding:4px 0;">\n'
+                 '<table align="center" cellpadding="0" cellspacing="0" width="64"><tr>'
+                 '<td style="border-top:1px solid #9fae9c;font-size:0;line-height:0;height:1px;"></td></tr></table>\n'
+                 '</td>\n</tr>\n')
+out, _n = re.subn(r"(<!-- END RECURRING LISTING: [^>]*-->)\s*(?=<!-- START RECURRING LISTING)",
+                  lambda m: m.group(1) + "\n\n" + SMALL_DIVIDER + "\n", out)
+assert _n == out.count("<!-- START RECURRING LISTING") - 1, _n
+
 # --- merch banner: Gift Highlands (from Madison, Dec 15)
 sub1('<img alt="Just Landed: New Highlands merch, available online and in store." height="233" '
      'src="https://mcusercontent.com/5612f9987a716eb58baa95f30/images/b6de7b08-714d-8f99-0d7d-107b3018a8b7.jpg"',
