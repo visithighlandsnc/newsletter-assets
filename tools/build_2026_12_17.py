@@ -34,8 +34,34 @@ B = T.blocks(last)
 SV = "https://assets.simpleviewinc.com/simpleview/image/upload/c_limit,h_1200,q_75,w_1200/v1/crm/highlandsnc/"
 
 
+# Photos for the new cards, fetched into 2026-12-17/ by the split-export Action (incoming/*.json crops)
+PHOTOS = {
+    "title-bartram.png": "photo-bartram.jpg", "title-caroling.png": "photo-caroling.jpg",
+    "title-santa.png": "photo-santa.jpg", "title-bluechristmas.png": "photo-servicelight.jpg",
+    "title-christmaseve.png": "photo-christmaseve.jpg", "title-ladensack.png": "photo-hb-eve.jpg",
+    "title-madisons.png": "photo-madisons.jpg", "title-hbxmas.png": "photo-hb-xmas.jpg",
+    "title-grousexmas.png": "photo-grouse-xmas.jpg", "title-hbnye.png": "photo-hb-nye.jpg",
+    "title-grousenye.png": "photo-grouse-nye.jpg", "title-stubbornbull.png": "photo-stubbornbull.jpg",
+    "title-stubbornbuddha.png": "photo-stubbornbuddha.jpg", "title-trailbornnye.png": "photo-trailborn-nye.jpg",
+    "title-oysters.png": "photo-oysters.jpg", "title-naturalist.png": "photo-naturalist.jpg",
+    "title-lino.png": "photo-lino.jpg", "title-abstract.png": "photo-abstract.jpg",
+    "title-medallions.png": "photo-medallions.jpg", "title-backnblack.png": "photo-backnblack.jpg",
+}
+for _k, _v in list(PHOTOS.items()):  # prefer full-size church graphics when the Action got them
+    _full = _v.replace(".jpg", "-full.jpg")
+    if os.path.exists(f"{ROOT}/{ISSUE}/{_full}"):
+        PHOTOS[_k] = _full
+
+
+def local_photo(name):
+    w, h = Image.open(f"{ROOT}/{ISSUE}/{name}").size
+    return (f"{ASSETS}/{name}", w, h)
+
+
 def card(title, host, date, place, desc, url, btn, img, photo=None):
     h = Image.open(f"{ROOT}/{ISSUE}/{img}").size[1] // 2
+    if img in PHOTOS:
+        photo = local_photo(PHOTOS[img])
     return T.card(title, host, date, place, desc, url, btn, photo, img, title_h=h)
 
 
@@ -43,6 +69,21 @@ def card(title, host, date, place, desc, url, btn, img, photo=None):
 jingle = set_comment(set_p(B[2], "Date and time", "Friday, December 18 | 5pm"), "Jingle Brew / Friday, December 18 | 5pm")
 hearth = set_comment(set_p(B[8], "Date and time", "Saturday, December 19 | 10am"),
                      "Hearth & Hops Holiday Market / Saturday, December 19 | 10am")
+def add_photo(block, name):
+    src, w, h = local_photo(name)
+    disp = 400 if w / h >= 1.25 else 360
+    url = re.findall(r'<a href="([^"]+)"', block)[-1]
+    alt = re.search(r'EVENT TITLE GRAPHIC.*?alt="([^"]*)"', block, re.S).group(1)
+    img = (f'<!-- EDIT: Image click destination in href. Match the button destination below. -->\n'
+           f'<a href="{url}" style="display:block;">\n'
+           '<!-- EDIT: MAIN EVENT IMAGE OR FLYER: edit src URL and alt description. Width is 400 for landscape images, 360 for square or portrait. -->\n'
+           f'<img alt="{alt}" height="{round(disp * h / w)}" src="{src}" style="display:block;margin:0 auto;width:100%;'
+           f'max-width:{disp}px;height:auto;border:0;" width="{disp}">\n</a>\n')
+    assert "MAIN EVENT IMAGE" not in block
+    return re.sub(r'(<!-- EDIT: Organizer / presenter name -->\n<p[^>]*>.*?</p>\n)', lambda m: m.group(1) + img, block, count=1, flags=re.S)
+
+
+B[25] = add_photo(B[25], "photo-wreaths.jpg")
 tea = set_p(B[15], "Date and time", "Sunday & Monday, December 20 & 21 | 11:30am & 3pm")
 tea = set_p(tea, "Event description",
             "Sip tea with Mrs. Claus and her North Pole friends at Highlands Bistro, with live holiday music, "
@@ -149,10 +190,15 @@ paoletti = card("New Year’s Eve at Ristorante Paoletti", "Ristorante Paoletti"
                 "Ristorante Paoletti | 440 Main St",
                 "Celebrate New Year’s Eve at Paoletti with a special prix fixe menu, live music and dancing. Call "
                 "(828) 526-4906 to reserve.", "https://paolettis.com", "Details", "title-paoletti.png")
-stubborn = card("New Year’s Eve at The Stubborn Bull & Buddha", "The Stubborn Bull & The Stubborn Buddha",
-                "Thursday, December 31", "445 N 4th St & 332 Main St",
-                "Choose a four course prix fixe New Year’s Eve dinner at The Stubborn Bull or The Stubborn Buddha. "
-                "Call (828) 200-0813 to reserve.", "https://thestubbornbuddha.com", "Details", "title-stubborn.png")
+stubbornbull = card("New Year’s Eve at The Stubborn Bull", "The Stubborn Bull", "Thursday, December 31 | 5-10pm",
+                    "The Stubborn Bull | 445 N 4th St",
+                    "Ring in 2027 with a four-course New Year’s Eve menu for $99 per person, live entertainment from "
+                    "7:30pm and a complimentary toast at midnight. Book on Resy or call or text (828) 200-0813.",
+                    "https://the-stubborn-bull.com", "Details", "title-stubbornbull.png")
+stubbornbuddha = card("New Year’s Eve at The Stubborn Buddha", "The Stubborn Buddha", "Thursday, December 31",
+                      "The Stubborn Buddha | 332 Main St",
+                      "Celebrate New Year’s Eve with a four-course prix fixe dinner at The Stubborn Buddha. Call "
+                      "(828) 200-0813 to reserve.", "https://thestubbornbuddha.com", "Details", "title-stubbornbuddha.png")
 trailnye = card("New Year’s Eve at Trailborn", "Trailborn Highlands", "Thursday, December 31",
                 "Trailborn Highlands | 96 Log Cabin Ln",
                 "See out the year at Trailborn Highlands with a long dinner and a fire. Check the Trailborn site for "
@@ -206,7 +252,7 @@ THIS_WEEK = [B[18], B[19],                      # Thu 17
              bluexmas, longest]                                   # Mon 21
 UPCOMING = [xmaseve, ladensack,                        # Thu 24
             madisons, hbxmas, grousexmas,                         # Fri 25
-            B[30], hbnye, grousenye, stubborn, trailnye,  # Thu 31
+            B[30], stubbornbull, hbnye, grousenye, stubbornbuddha, trailnye,  # Thu 31
             oysters, B[31],                                       # Fri Jan 1
             B[32], B[33], soundbath, naturalist, B[34], lino, abstract, medallions, backnblack]
 

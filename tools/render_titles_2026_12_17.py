@@ -31,6 +31,8 @@ TITLES = {
     "title-grousenye.png": "New Year’s Eve at The Ruffed Grouse",
     "title-paoletti.png": "New Year’s Eve at Ristorante Paoletti",
     "title-stubborn.png": "New Year’s Eve at The Stubborn Bull & Buddha",
+    "title-stubbornbull.png": "New Year’s Eve at The Stubborn Bull",
+    "title-stubbornbuddha.png": "New Year’s Eve at The Stubborn Buddha",
     "title-trailbornnye.png": "New Year’s Eve at Trailborn",
     "title-oysters.png": "New Year’s Day Oyster Roast",
     "title-soundbath.png": "Restorative Yoga + Sound Bath",
