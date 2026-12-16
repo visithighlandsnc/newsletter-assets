@@ -40,8 +40,8 @@ PHOTOS = {
     "title-santa.png": "photo-santa.jpg", "title-bluechristmas.png": "photo-servicelight.jpg",
     "title-christmaseve.png": "photo-christmaseve.jpg", "title-ladensack.png": "photo-hb-eve.jpg",
     "title-madisons.png": "photo-madisons-real.jpg", "title-hbxmas.png": "photo-hb-xmas.jpg",
-    "title-grousexmas.png": "photo-grouse-xmas.jpg", "title-hbnye.png": "photo-hb-nye.jpg",
-    "title-grousenye.png": "photo-grouse-nye.jpg", "title-stubbornbull.png": "photo-stubbornbull.jpg",
+    "title-hmhxmas.png": "photo-grouse-xmas.jpg", "title-hbnye.png": "photo-hb-nye.jpg",
+    "title-hmhnye.png": "photo-grouse-nye.jpg", "title-stubbornbull.png": "photo-stubbornbull.jpg",
     "title-stubbornbuddha.png": "photo-stubbornbuddha.jpg", "title-trailbornnye.png": "photo-trailborn-nye.jpg",
     "title-oysters.png": "photo-oysters.jpg", "title-naturalist.png": "photo-naturalist.jpg",
     "title-lino.png": "photo-lino.jpg", "title-abstract.png": "photo-abstract.jpg",
@@ -86,6 +86,20 @@ def add_photo(block, name):
 B[25] = add_photo(B[25], "photo-wreaths.jpg")
 # Headwaters Bird Alliance runs teams in the same Highlands count (its events page: Dec 18, lunch at Hudson Library)
 B[20] = set_p(B[20], "Organizer / presenter name", "Highlands Biological Station & Headwaters Bird Alliance")
+def retitle(block, name):
+    h = Image.open(f"{ROOT}/{ISSUE}/{name}").size[1] // 2
+    return re.sub(r'(EVENT TITLE GRAPHIC[^\n]*\n<img alt="[^"]*" height=")\d+(" src=")[^"]+"',
+                  lambda m: m.group(1) + str(h) + m.group(2) + f'{ASSETS}/{name}"', block, count=1, flags=re.S)
+
+
+B[22] = set_p(B[22], "Venue and address", "Skyline Lodge | 470 Skyline Lodge Rd")
+B[22] = set_p(B[22], "Event description",
+              "Bring the kids to brunch at Skyline Lodge for photos with Santa, cookie decorating and coloring. "
+              "Reserve a table ahead.")
+B[29] = set_p(B[29], "Venue and address", "Skyline Lodge | 470 Skyline Lodge Rd")
+B[27] = B[27].replace("Christmas Carols", "Christmas carols")
+B[23] = retitle(B[23], "title-watercolor1-v3.png")
+B[26] = retitle(B[26], "title-watercolor3-v3.png")
 tea = set_p(B[15], "Date and time", "Sunday & Monday, December 20 & 21 | 11:30am & 3pm")
 tea = set_p(tea, "Event description",
             "Sip tea with Mrs. Claus and her North Pole friends at Highlands Bistro, with live holiday music, "
@@ -116,7 +130,7 @@ uso = card("It’s A USO Christmas", "Overlook Theatre Company", "December 18-19
 caroling = card("Christmas Caroling at Highlander", "Highlander Mountain House", "Saturday, December 19 | 6-8pm",
                 "Highlander Mountain House | 270 Main St",
                 "Sing Christmas carols with friends and neighbors at Highlander Mountain House on Main Street, then "
-                "stay for dinner or a drink at The Ruffed Grouse Tavern.",
+                "stay for dinner or a drink.",
                 "https://www.highlandermountainhouse.com/holiday", "Details", "title-caroling.png")
 santa = card("Meet Santa Claus", "Sapphire Valley Resort", "Sunday, December 20 | 2-3pm",
              "Sapphire Valley Community Center | 127 Cherokee Trail, Sapphire",
@@ -161,12 +175,12 @@ hbxmas = card("Christmas Day Music at the Hummingbird Lounge", "Old Edwards Inn"
               "holiday cocktails at the bar.",
               "https://www.oldedwardsinn.com/restaurants-highlands-nc/hummingbird-lounge", "Details",
               "title-hbxmas.png")
-grousexmas = card("Christmas Day at The Ruffed Grouse", "Highlander Mountain House", "Friday, December 25 | 1-6pm",
-                  "The Ruffed Grouse Tavern | 270 Main St",
-                  "Have Christmas dinner at The Ruffed Grouse Tavern, with the regular menu plus holiday features, or "
+grousexmas = card("Christmas Day at Highlander", "Highlander Mountain House", "Friday, December 25 | 1-6pm",
+                  "Highlander Mountain House | 270 Main St",
+                  "Have Christmas dinner at Highlander Mountain House, with the regular menu plus holiday features, or "
                   "stop by the pub for a free Christmas Day pint. Reserve through Resy.",
-                  "https://resy.com/cities/highlands-nc/venues/highlander-mountain-house-and-the-ruffed-grouse-tavern/events/christmas-dinner-2026-12-25-6",
-                  "Reserve", "title-grousexmas.png")
+                  "https://resy.com/cities/highlands-nc/venues/highlander-mountain-house-and-the-ruffed-grouse-tavern",
+                  "Reserve", "title-hmhxmas.png")
 moondance = card("New Year’s Eve Champagne Tasting", "Moondance Market & Wine Bar", "Thursday, December 31 | 5-7pm",
                  "Moondance Market & Wine Bar | 54 Blue Ridge Rd, Lake Toxaway",
                  "Toast the end of 2026 at a New Year’s Eve champagne tasting at Moondance Market & Wine Bar in "
@@ -183,11 +197,11 @@ hbnye = card("New Year’s Eve at the Hummingbird Lounge", "Old Edwards Inn", "T
              "champagne toast. Dinner is served 6-9pm and the bar stays open until 1am.",
              "https://www.oldedwardsinn.com/restaurants-highlands-nc/hummingbird-lounge", "Details",
              "title-hbnye.png")
-grousenye = card("New Year’s Eve at The Ruffed Grouse", "Highlander Mountain House", "Thursday, December 31 | 6:30-10pm",
-                 "The Ruffed Grouse Tavern | 270 Main St",
-                 "Ring in 2027 with a $125 prix fixe dinner at The Ruffed Grouse Tavern, with optional wine pairings and "
+grousenye = card("New Year’s Eve at Highlander", "Highlander Mountain House", "Thursday, December 31 | 6:30-10pm",
+                 "Highlander Mountain House | 270 Main St",
+                 "Ring in 2027 with a $125 prix fixe dinner at Highlander Mountain House, with optional wine pairings and "
                  "a live band starting around 8pm.",
-                 "https://www.highlandermountainhouse.com/holiday", "Details", "title-grousenye.png")
+                 "https://www.highlandermountainhouse.com/holiday", "Details", "title-hmhnye.png")
 paoletti = card("New Year’s Eve at Ristorante Paoletti", "Ristorante Paoletti", "Thursday, December 31",
                 "Ristorante Paoletti | 440 Main St",
                 "Celebrate New Year’s Eve at Paoletti with a special prix fixe menu, live music and dancing. Call "
@@ -196,7 +210,7 @@ stubbornbull = card("New Year’s Eve at The Stubborn Bull", "The Stubborn Bull"
                     "The Stubborn Bull | 445 N 4th St",
                     "Ring in 2027 with a four-course New Year’s Eve menu for $99 per person, live entertainment from "
                     "7:30pm and a complimentary toast at midnight. Book on Resy or call or text (828) 200-0813.",
-                    "https://the-stubborn-bull.com", "Details", "title-stubbornbull.png")
+                    "https://resy.com/cities/highlands-nc/venues/the-stubborn-bull", "Reserve", "title-stubbornbull.png")
 stubbornbuddha = card("New Year’s Eve at The Stubborn Buddha", "The Stubborn Buddha", "Thursday, December 31",
                       "The Stubborn Buddha | 332 Main St",
                       "Celebrate New Year’s Eve with a four-course prix fixe dinner at The Stubborn Buddha. Call "
@@ -390,6 +404,10 @@ if anchor not in out:
     anchor = re.search(r"<!-- END RECURRING LISTING: [^>]*Food Pantry[^>]*-->\n\n", out).group(0)
 out = out.replace(anchor, anchor + "".join(NEW_LISTINGS), 1)
 
+# --- Food Pantry under the member organization (the Methodist church isn't a member)
+sub1('line-height:16px;">Highlands United Methodist&nbsp;Church</p>',
+     'line-height:16px;">' + keep("International Friendship Center & Highlands Food Pantry") + '</p>')
+
 # --- small divider between Ongoing listings (Madison, Dec 15)
 SMALL_DIVIDER = ('<tr>\n<!-- DIVIDER: short line between Ongoing listings -->\n<td style="padding:4px 0;">\n'
                  '<table align="center" cellpadding="0" cellspacing="0" width="64"><tr>'
@@ -408,9 +426,20 @@ sub1('<img alt="Just Landed: New Highlands merch, available online and in store.
      'src="https://mcusercontent.com/5612f9987a716eb58baa95f30/images/b6de7b08-714d-8f99-0d7d-107b3018a8b7.jpg"',
      f'<img alt="Gift Highlands: Highlands merch that makes the perfect Christmas gift." height="234" '
      f'src="{ASSETS}/banner-gift-highlands.jpg"')
+# Gift Highlands goes above Ongoing; Ask Mayor Pat stays at the bottom (boss edits, Dec 16)
+_m0 = out.index("<!-- MERCHANDISE PROMOTION")
+_m1 = out.index("<!-- ASK MAYOR PAT PROMOTION")
+_merch = out[_m0:_m1]
+out = out[:_m0] + out[_m1:]
+sub1("<!-- SECTION: ONGOING EVENTS -->", _merch + DIVIDER + "\n<!-- SECTION: ONGOING EVENTS -->")
+_old_promo = ('        "JUST LANDED: New Highlands merch, available online and in store.",\n'
+              '        "Shop now: https://highlands-chamber-of-commerce.square.site/", "",\n')
+assert _old_promo in _text_and_links
+_text_and_links = _text_and_links.replace(_old_promo, "")
 _text_and_links = _text_and_links.replace(
-    '"JUST LANDED: New Highlands merch, available online and in store."',
-    '"GIFT HIGHLANDS: Highlands merch that makes the perfect Christmas gift."')
+    'txt += [rule, "ONGOING EVENTS", rule, ""]',
+    'txt += ["GIFT HIGHLANDS: Highlands merch that makes the perfect Christmas gift.", '
+    '"Shop now: https://highlands-chamber-of-commerce.square.site/", "", rule, "ONGOING EVENTS", rule, ""]')
 assert "GIFT HIGHLANDS" in _text_and_links
 
 # --- transparent text images for dark mode (made by tools/transparent_2026_12_17.py)

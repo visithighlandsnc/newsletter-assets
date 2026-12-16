@@ -41,6 +41,10 @@ TITLES = {
     "title-abstract.png": "In the Abstract: Online Painting with Chris Groves",
     "title-medallions.png": "The Swingin’ Medallions",
     "title-backnblack.png": "Back-N-Black: AC/DC Tribute",
+    "title-hmhxmas.png": "Christmas Day at Highlander",
+    "title-hmhnye.png": "New Year’s Eve at Highlander",
+    "title-watercolor1-v3.png": "Intro to Watercolor: Learning the Strokes",
+    "title-watercolor3-v3.png": "Intro to Watercolor: Practicing Skills",
 }
 
 if __name__ == "__main__":
