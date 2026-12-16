@@ -1,0 +1,22 @@
+{
+ "https://visithighlandsnc.github.io/newsletter-assets/2026-12-17/tr-title-watercolor1-v3.png": {
+  "status": 200,
+  "final": "https://visithighlandsnc.github.io/newsletter-assets/2026-12-17/tr-title-watercolor1-v3.png",
+  "type": "image/png"
+ },
+ "https://visithighlandsnc.github.io/newsletter-assets/2026-12-17/tr-title-watercolor3-v3.png": {
+  "status": 200,
+  "final": "https://visithighlandsnc.github.io/newsletter-assets/2026-12-17/tr-title-watercolor3-v3.png",
+  "type": "image/png"
+ },
+ "https://www.wcbrewandwine.com/": {
+  "status": 200,
+  "final": "https://www.wcbrewandwine.com/",
+  "type": "text/html; charset=UTF-8"
+ },
+ "https://www.wreathsacrossamerica.org/pages/42674/Overview/?relatedId=0": {
+  "status": 200,
+  "final": "https://www.wreathsacrossamerica.org/pages/42674/Overview/?relatedId=0",
+  "type": "text/html; charset=utf-8"
+ }
+}
