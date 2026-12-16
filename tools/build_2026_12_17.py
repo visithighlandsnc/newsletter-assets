@@ -408,6 +408,11 @@ out = out.replace(anchor, anchor + "".join(NEW_LISTINGS), 1)
 sub1('line-height:16px;">Highlands United Methodist&nbsp;Church</p>',
      'line-height:16px;">' + keep("International Friendship Center & Highlands Food Pantry") + '</p>')
 
+# Food Pantry: no More info link (Madison, Dec 16)
+out, _n = re.subn(r'<!-- EDIT: More info destination in href -->\n<a href="https://thelaurelmagazine\.com/place/the-food-pantry-of-highlands"[^>]*>More info</a>\n',
+                  "", out)
+assert _n == 1, _n
+
 # --- small divider between Ongoing listings (Madison, Dec 15)
 SMALL_DIVIDER = ('<tr>\n<!-- DIVIDER: short line between Ongoing listings -->\n<td style="padding:4px 0;">\n'
                  '<table align="center" cellpadding="0" cellspacing="0" width="64"><tr>'
