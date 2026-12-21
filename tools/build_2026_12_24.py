@@ -209,6 +209,12 @@ ym = re.search(r'(<!-- START RECURRING LISTING: Yoga Highlands -->.*?Slow&nbsp;F
 out = out[:ym.end(1)] + "<br>No class December&nbsp;24." + out[ym.end(1):]
 ym = re.search(r'(<!-- START RECURRING LISTING: Yoga Highlands -->.*?Align&nbsp;\+&nbsp;Flow</strong>\n.*?)(\n</p>)', out, re.S)
 out = out[:ym.end(1)] + "<br>No class December&nbsp;26." + out[ym.end(1):]
+# Spruce Interiors: Madison thinks Tuesday Tiles has ended (Dec 21), so drop the listing and its divider
+_s = out.index("<!-- START RECURRING LISTING: Spruce Interiors -->")
+_e = out.index("<!-- END RECURRING LISTING: Spruce Interiors -->") + len("<!-- END RECURRING LISTING: Spruce Interiors -->\n\n")
+_d = out.rindex("<tr>\n<!-- DIVIDER: short line between Ongoing listings -->", 0, _s)
+assert _s - _d < 600, _s - _d
+out = out[:_d] + out[_e:]
 
 # --- merch banner: back to Just Landed now that Christmas is here (Gift Highlands was the Christmas gift version)
 sub1('<img alt="Gift Highlands: Highlands merch that makes the perfect Christmas gift." height="234" '
