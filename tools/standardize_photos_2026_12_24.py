@@ -10,7 +10,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = f"{ROOT}/2026-12-24"
 W, H = 1050, 600
 SRC = [  # (card number, output name, source file, anchor)
-    (1, "std-01-christmaseve.jpg", "2026-12-24/cand-GN_1060891e.jpg", 0.5),
+    (1, "std-01-christmaseve.jpg", "2026-12-24/src-fpc-church.jpg", 0.6),  # Madison picked this one, Dec 21
     (2, "std-02-ladensack.jpg", "2026-12-17/photo-hb-eve.jpg", 0.5),
     (3, "std-03-madisons.jpg", "2026-12-17/photo-madisons-real.jpg", 0.5),
     (4, "std-04-hbxmas.jpg", "2026-12-17/photo-hb-xmas.jpg", 0.5),
@@ -62,5 +62,7 @@ def crop(src, anchor):
 
 if __name__ == "__main__":
     for n, name, src, a in SRC:
+        if not os.path.exists(f"{ROOT}/{src}"):  # candidate downloads were removed after cropping
+            continue
         crop(src, a).save(f"{OUT}/{name}", quality=86, optimize=True)
         print(name)
