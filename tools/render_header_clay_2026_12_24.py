@@ -1,4 +1,4 @@
-"""Dec 24 header (same photo as Dec 17): town square holiday lights photo, band recolored from Hemlock to Clay (#7A3320).
+"""Dec 24 header: Bust Your Butt Falls in snow (Madison sent Dec 21), band recolored from Hemlock to Clay (#7A3320).
 
 Starts from the re-dated Dry Falls header (2026-12-17/header.jpg) so the logotype, Community News
 line and date stay exactly as Canva drew them. Per column it finds where the green band starts,
@@ -11,7 +11,7 @@ from PIL import Image
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = f"{ROOT}/2026-12-24"
 CLAY = np.array([0x7A, 0x33, 0x20], float)
-PHOTO_TOP = 0.60  # share of the photo's spare height cut from the top
+PHOTO_TOP = 0.35
 
 base = Image.open(f"{OUT}/header.jpg").convert("RGB")
 W, H = base.size
@@ -29,7 +29,7 @@ for x in range(W):
     top[x] = 300 + int(np.argmax(run))
 top = np.round(np.convolve(np.pad(top, 4, mode="edge"), np.ones(9) / 9, "valid")).astype(int)
 
-ph = Image.open(f"{ROOT}/2026-12-17/header-photo-townsquare.jpg").convert("RGB")
+ph = Image.open(f"{ROOT}/2026-12-24/header-photo-bustbutt.jpg").convert("RGB")
 ph = ph.resize((W, round(ph.height * W / ph.width)), Image.LANCZOS)
 spare = ph.height - (top.max() + 10)
 y0 = int(spare * PHOTO_TOP)
