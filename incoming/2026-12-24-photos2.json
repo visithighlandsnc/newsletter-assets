@@ -1,0 +1,6 @@
+{"crops": [
+ {"url": "https://assets.simpleviewinc.com/simpleview/image/upload/c_limit,h_1200,q_75,w_1200/v1/crm/highlandsnc/hclt-botanical-drawing-jan_995494D5-C7B0-124B-A75DF6056BAAF6D2_9954c55f-00db-1287-b471afe4f0d64832.jpg", "out": "2026-12-24/photo-botanical.jpg", "ratio": 1.25, "anchor": 0.4},
+ {"url": "https://assets.simpleviewinc.com/simpleview/image/upload/c_limit,h_1200,q_75,w_1200/v1/crm/highlandsnc/hclt-wild-new-beginnings_99556A3D-A2C8-1565-CE394FFD6B939A6A_995598d1-06dc-1bc6-10e714b1cbdb62e4.jpg", "out": "2026-12-24/photo-wildnew.jpg", "ratio": 1.25, "anchor": 0.4},
+ {"url": "https://assets.simpleviewinc.com/simpleview/image/upload/c_limit,h_1200,q_75,w_1200/v1/crm/highlandsnc/Bellamy-Bros_F7748C6A-E0D7-233A-3C24191F6C828D80_f77b6049-cd63-6795-0b03a800e78c73f6.jpg", "out": "2026-12-24/photo-bellamy.jpg", "ratio": 1.25, "anchor": 0.3},
+ {"url": "https://assets.simpleviewinc.com/simpleview/image/upload/c_limit,h_1200,q_75,w_1200/v1/crm/highlandsnc/Gene-Watson_F78643E5-F3A3-7E70-CE5F80198D1D4E96_f78a59bb-d308-5fdf-8beff2a90c499d33.jpg", "out": "2026-12-24/photo-watson.jpg", "ratio": 1.25, "anchor": 0.3}
+]}
