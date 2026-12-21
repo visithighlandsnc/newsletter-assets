@@ -223,6 +223,26 @@ _text_and_links = _text_and_links.replace(_old_promo, "").replace(
     'txt += ["JUST LANDED: New Highlands merch, available online and in store.", '
     '"Shop now: https://highlands-chamber-of-commerce.square.site/", "", rule, "ONGOING EVENTS", rule, ""]')
 
+# --- every event photo the same size (Madison, Dec 21): 1050x600 crops made by standardize_photos_2026_12_24.py
+sys.path.insert(0, HERE)
+import standardize_photos_2026_12_24 as STD
+STD_NAME = {n: name for n, name, _, _ in STD.SRC}
+
+
+def std_photo(m):
+    n = int(m.group(1))
+    block = m.group(0)
+    new_img = (f'<img alt="\\1" height="229" src="{ASSETS}/{STD_NAME[n]}" style="display:block;margin:0 auto;'
+               'width:100%;max-width:400px;height:auto;border:0;" width="400">')
+    block, k = re.subn(r'(<!-- EDIT: MAIN EVENT IMAGE[^>]*-->\n)<img alt="([^"]*)"[^>]*>',
+                       lambda mm: mm.group(1) + new_img.replace("\\1", mm.group(2)), block, count=1)
+    assert k == 1, n
+    return block
+
+
+out, _k = re.subn(r"<!-- START EVENT (\d+):.*?<!-- END EVENT \1:", std_photo, out, flags=re.S)
+assert _k == 23, _k
+
 assert "Swingin" not in out and "Back-N-Black" not in out
 for m in re.finditer(r'src="https://visithighlandsnc\.github\.io/newsletter-assets/(\d{4}-\d\d-\d\d/[^"]+)"', out):
     assert os.path.exists(f"{ROOT}/{m.group(1)}"), m.group(1)
