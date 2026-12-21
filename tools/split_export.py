@@ -36,6 +36,24 @@ if "linkcheck" in m:
 if "crops" in m:
     failed = []
     for c in m["crops"]:
+        if "page" in c:  # find the photo from a page's og:image (Chamber event pages)
+            try:
+                pg = urllib.request.urlopen(urllib.request.Request(c["page"], headers={"User-Agent": "Mozilla/5.0"}),
+                                            timeout=60).read().decode("utf-8", "replace")
+                import re as _re
+                mm = (_re.search(r'<meta[^>]+property=["\']og:image["\'][^>]+content=["\']([^"\']+)', pg)
+                      or _re.search(r'<meta[^>]+content=["\']([^"\']+)["\'][^>]+property=["\']og:image', pg))
+                c["url"] = mm.group(1).replace("&amp;", "&")
+                print("og:image", c["page"], c["url"])
+                if m.get("og_log"):
+                    _log = json.load(open(m["og_log"])) if os.path.exists(m["og_log"]) else {}
+                    _log[c["out"]] = c["url"]
+                    os.makedirs(os.path.dirname(m["og_log"]), exist_ok=True)
+                    json.dump(_log, open(m["og_log"], "w"), indent=1)
+            except Exception as e:
+                failed.append(c["out"])
+                print("FAILED page", c["out"], c["page"], e)
+                continue
         req = urllib.request.Request(c["url"], headers={"User-Agent": "Mozilla/5.0"})
         try:
             im = Image.open(io.BytesIO(urllib.request.urlopen(req, timeout=60).read()))
