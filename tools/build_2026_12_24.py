@@ -250,6 +250,10 @@ _hsec = ('<!-- SECTION: HOLIDAY HOURS -->\n<!-- EDIT: Section heading graphic UR
          '\n\n</table>\n</td>\n</tr>\n\n' + DIVIDER + '\n\n')
 _oi = out.index("<!-- MERCHANDISE PROMOTION")
 out = out[:_oi] + _hsec + out[_oi:]
+# Highlander: full name in the New Year's Eve title too (Madison, Dec 22)
+out = out.replace(f"{GH}/2026-12-17/tr-title-hmhnye.png", f"{ASSETS}/tr-title-hmhnye.png")
+assert out.count("New Year’s Eve at Highlander") == 4, out.count("New Year’s Eve at Highlander")
+out = out.replace("New Year’s Eve at Highlander", "New Year’s Eve at Highlander Mountain House")
 # Spruce Interiors: Madison thinks Tuesday Tiles has ended (Dec 21), so drop the listing and its divider
 _s = out.index("<!-- START RECURRING LISTING: Spruce Interiors -->")
 _e = out.index("<!-- END RECURRING LISTING: Spruce Interiors -->") + len("<!-- END RECURRING LISTING: Spruce Interiors -->\n\n")

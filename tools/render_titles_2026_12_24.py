@@ -20,6 +20,7 @@ TITLES = {
     "title-oysters.png": "New Year’s Day Oyster Roast & Bluegrass",
     # Madison, Dec 22: use the full name, not just "Highlander"
     "title-hmhxmas.png": "Christmas Day at\nHighlander Mountain House",
+    "title-hmhnye.png": "New Year’s Eve at\nHighlander Mountain House",
 }
 
 if __name__ == "__main__":
