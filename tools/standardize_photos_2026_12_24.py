@@ -31,7 +31,7 @@ SRC = [  # (card number, output name, source file, anchor)
     (19, "std-19-balsam.jpg", "2026-12-24/cand-19.jpg", 0.3),
     (20, "std-20-botanical.jpg", "2026-12-24/photo-botanical.jpg", 0.5),
     (21, "std-21-bellamy.jpg", "2026-12-24/photo-bellamy.jpg", 0.15),
-    (22, "std-22-wildnew.jpg", "2026-12-24/src-wildnew-firepit.jpg", 0.62),  # Madison asked for a fire pit, Dec 22
+    (22, "std-22-wildnew.jpg", "2026-12-24/src-wildnew-fire.jpg", 0.4),  # Madison sent this fire photo, Dec 22
     (23, "std-23-watson.jpg", "2026-12-24/src-watson-new.jpg", 0.25),  # Madison sent this photo, Dec 22
 ]
 
