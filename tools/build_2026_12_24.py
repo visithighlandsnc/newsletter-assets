@@ -92,7 +92,8 @@ watson = card("Gene Watson: Country Legend Weekend", WPAC, "Saturday, January 23
               "tr-title-watson.png", "photo-watson.jpg")
 
 THIS_WEEK = [B[20], B[21],                 # Thu 24: FPC Christmas Eve, Lee Ladensack
-             B[22], B[23], B[24]]          # Fri 25: Madison's, Hummingbird, Highlander
+             B[22], B[23]]                 # Fri 25: Madison's, Hummingbird
+# B[24] Christmas Day at Highlander Mountain House moved to the Holiday Hours list (Madison, Dec 22)
 UPCOMING = [B[25], B[26], B[27], B[28], B[29], B[30],   # Thu 31: skate, Stubborn Bull, Hummingbird, Highlander, Buddha, Trailborn
             oysters, concert,                            # Fri Jan 1
             B[33], B[34],                                # We Love Locals, Honeyjoon (Sun 3)
@@ -209,10 +210,46 @@ ym = re.search(r'(<!-- START RECURRING LISTING: Yoga Highlands -->.*?Slow&nbsp;F
 out = out[:ym.end(1)] + "<br>No class December&nbsp;24." + out[ym.end(1):]
 ym = re.search(r'(<!-- START RECURRING LISTING: Yoga Highlands -->.*?Align&nbsp;\+&nbsp;Flow</strong>\n.*?)(\n</p>)', out, re.S)
 out = out[:ym.end(1)] + "<br>No class December&nbsp;26." + out[ym.end(1):]
-# Highlander: Madison wants the full name in the event title (Dec 22)
-out = out.replace(f"{GH}/2026-12-17/tr-title-hmhxmas.png", f"{ASSETS}/tr-title-hmhxmas.png")
-assert out.count("Christmas Day at Highlander") == 4, out.count("Christmas Day at Highlander")
-out = out.replace("Christmas Day at Highlander", "Christmas Day at Highlander Mountain House")
+# --- Holiday Hours section (Madison, Dec 22): places that are simply open or closed, not holding an event.
+# Source: The Laurel, "Who's Serving Christmas and New Year's" (Nov 30, 2026), Chamber members only;
+# Bryson's from its own site; Hudson Library and Highlander as already confirmed for this issue.
+HOLIDAY = [
+    ("4118 Kitchen & Bar", [("Christmas Eve & Christmas Day", "Closed"), ("New Year’s Eve", "Open")]),
+    ("Bryson’s Food Store", [("Christmas Day", "Closed")]),
+    ("Four65 Woodfire Bistro & Bar", [("Christmas Day", "Closed"), ("New Year’s Eve", "Food until 9pm, drinks until 10pm")]),
+    ("Highlander Mountain House", [("Christmas Day", "1-6pm",
+        "Regular menu plus holiday features, and a free Christmas Day pint in the pub. Reserve on Resy.")]),
+    ("Highlands Burrito", [("Christmas Day", "Closed"), ("New Year’s Eve", "11am-3pm")]),
+    ("Highlands Dive", [("Christmas Day", "Closed"), ("New Year’s Eve", "Open")]),
+    ("Highlands Smokehouse", [("Christmas Day", "Closed"), ("New Year’s Eve", "Regular hours")]),
+    ("Highlands Supper Club", [("Christmas Day", "4-8pm"), ("New Year’s Eve", "5-9pm")]),
+    ("Hudson Library", [("December 24-27", "Closed")]),
+    ("Oak Steakhouse at Skyline Lodge", [("Christmas Eve & Christmas Day", "4-8pm"),
+                                         ("New Year’s Eve", "Bar from 4pm, dinner 5-9pm")]),
+    ("One Wicker Cheese Co.", [("Christmas Day", "Closed"), ("New Year’s Eve", "Open until 5pm")]),
+    ("The Spa at Old Edwards Inn", [("New Year’s Eve", "9am-4pm")]),
+    ("The Stubborn Bull & The Stubborn Buddha", [("Christmas Eve", "5-8:30pm"), ("Christmas Day", "Closed")]),
+    ("The Ugly Dog Public House", [("Christmas Day", "Closed"), ("New Year’s Eve", "Open")]),
+    ("Whole Life Market", [("Christmas Day", "Closed"), ("New Year’s Eve", "10am-5pm")]),
+]
+HOLIDAY_INTRO = "Christmas and New Year’s hours for Chamber members, as posted. Call ahead to confirm."
+_small = re.search(r"<tr>\n<!-- DIVIDER: short line between Ongoing listings -->.*?</tr>\n", out, re.S).group(0)
+_hl = [listing(org, items, None).replace("RECURRING LISTING", "HOLIDAY LISTING") for org, items in HOLIDAY]
+_hsec = ('<!-- SECTION: HOLIDAY HOURS -->\n<!-- EDIT: Section heading graphic URL in src; heading wording in alt -->\n'
+         '<tr>\n<td align="center" style="padding:0;">\n'
+         f'<img alt="Holiday HOURS" height="35" src="{ASSETS}/tr-heading-holiday.png" style="display:block;width:100%;'
+         'max-width:600px;height:auto;border:0;font-family:Arial,sans-serif;font-size:24px;letter-spacing:3px;color:#a89b2a;" width="600">\n'
+         '</td>\n</tr>\n<tr>\n<td style="padding:22px 0 28px;">\n'
+         '<table align="center" cellpadding="0" cellspacing="0" width="76%"><tr><td style="border-top:1px solid #9fae9c;'
+         'font-size:0;line-height:0;height:1px;"></td></tr></table>\n</td>\n</tr>\n'
+         '<tr>\n<td class="px" style="padding:0 48px 24px;">\n'
+         '<!-- EDIT: Holiday Hours intro -->\n'
+         f'<p style="margin:0 0 8px;font-family:Georgia,serif;font-size:16px;color:#2e5940;line-height:25px;text-align:center;">{keep(HOLIDAY_INTRO)}</p>\n'
+         '<table cellpadding="0" cellspacing="0" width="100%">\n\n'
+         + ("\n" + _small + "\n").join(_hl) +
+         '\n\n</table>\n</td>\n</tr>\n\n' + DIVIDER + '\n\n')
+_oi = out.index("<!-- MERCHANDISE PROMOTION")
+out = out[:_oi] + _hsec + out[_oi:]
 # Spruce Interiors: Madison thinks Tuesday Tiles has ended (Dec 21), so drop the listing and its divider
 _s = out.index("<!-- START RECURRING LISTING: Spruce Interiors -->")
 _e = out.index("<!-- END RECURRING LISTING: Spruce Interiors -->") + len("<!-- END RECURRING LISTING: Spruce Interiors -->\n\n")
@@ -220,23 +257,34 @@ _d = out.rindex("<tr>\n<!-- DIVIDER: short line between Ongoing listings -->", 0
 assert _s - _d < 600, _s - _d
 out = out[:_d] + out[_e:]
 
-# --- merch banner: back to Just Landed now that Christmas is here (Gift Highlands was the Christmas gift version)
-sub1('<img alt="Gift Highlands: Highlands merch that makes the perfect Christmas gift." height="234" '
-     f'src="{GH}/2026-12-17/banner-gift-highlands.jpg"',
-     '<img alt="Just Landed: New Highlands merch, available online and in store." height="233" '
-     'src="https://mcusercontent.com/5612f9987a716eb58baa95f30/images/b6de7b08-714d-8f99-0d7d-107b3018a8b7.jpg"')
+# --- merch banner: keep last week's Gift Highlands banner (Madison asked for it back, Dec 22)
+assert 'banner-gift-highlands.jpg' in out
 _old_promo = ('        "JUST LANDED: New Highlands merch, available online and in store.",\n'
               '        "Shop now: https://highlands-chamber-of-commerce.square.site/", "",\n')
 assert _old_promo in _text_and_links
 _text_and_links = _text_and_links.replace(_old_promo, "").replace(
     'txt += [rule, "ONGOING EVENTS", rule, ""]',
-    'txt += ["JUST LANDED: New Highlands merch, available online and in store.", '
+    'txt += ["GIFT HIGHLANDS: Highlands merch that makes the perfect Christmas gift.", '
     '"Shop now: https://highlands-chamber-of-commerce.square.site/", "", rule, "ONGOING EVENTS", rule, ""]')
+
+# plain text: Holiday Hours block before Ongoing
+_hold = 'txt += ["GIFT HIGHLANDS:'
+assert _text_and_links.count(_hold) == 1
+_text_and_links = _text_and_links.replace(_hold, (
+    'txt += [rule, "HOLIDAY HOURS", rule, "", HOLIDAY_INTRO, ""]\n'
+    'for _org, _items in HOLIDAY:\n'
+    '    txt.append(_org.upper())\n'
+    '    for _it in _items:\n'
+    '        txt.append(f"{_it[0]} | {_it[1]}")\n'
+    '        if len(_it) > 2: txt.append("  " + _it[2])\n'
+    '    txt.append("")\n'
+    'txt += [rule, ""]\n') + _hold)
 
 # --- every event photo the same size (Madison, Dec 21): 1050x600 crops made by standardize_photos_2026_12_24.py
 sys.path.insert(0, HERE)
 import standardize_photos_2026_12_24 as STD
-STD_NAME = {n: name for n, name, _, _ in STD.SRC}
+# card 5 (Highlander Christmas Day) left the event list on Dec 22, so later cards shift up by one
+STD_NAME = {i + 1: name for i, name in enumerate(nm for _, nm, _, _ in STD.SRC if nm != "std-05-hmhxmas.jpg")}
 
 
 def std_photo(m):
@@ -251,7 +299,7 @@ def std_photo(m):
 
 
 out, _k = re.subn(r"<!-- START EVENT (\d+):.*?<!-- END EVENT \1:", std_photo, out, flags=re.S)
-assert _k == 23, _k
+assert _k == 22, _k
 
 assert "Swingin" not in out and "Back-N-Black" not in out
 for m in re.finditer(r'src="https://visithighlandsnc\.github\.io/newsletter-assets/(\d{4}-\d\d-\d\d/[^"]+)"', out):
