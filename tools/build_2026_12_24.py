@@ -248,8 +248,12 @@ _hsec = ('<!-- SECTION: HOLIDAY HOURS -->\n<!-- EDIT: Section heading graphic UR
          '<table cellpadding="0" cellspacing="0" width="100%">\n\n'
          + ("\n" + _small + "\n").join(_hl) +
          '\n\n</table>\n</td>\n</tr>\n\n' + DIVIDER + '\n\n')
-_oi = out.index("<!-- MERCHANDISE PROMOTION")
-out = out[:_oi] + _hsec + out[_oi:]
+# Madison, Dec 22: holiday hours are going on a website landing page instead, so the section stays out
+# of the email. The HOLIDAY list above is kept as the source for that page.
+INCLUDE_HOLIDAY = False
+if INCLUDE_HOLIDAY:
+    _oi = out.index("<!-- MERCHANDISE PROMOTION")
+    out = out[:_oi] + _hsec + out[_oi:]
 # Highlander: full name in the New Year's Eve title too (Madison, Dec 22)
 out = out.replace(f"{GH}/2026-12-17/tr-title-hmhnye.png", f"{ASSETS}/tr-title-hmhnye.png")
 assert out.count("New Year’s Eve at Highlander") == 4, out.count("New Year’s Eve at Highlander")
@@ -274,7 +278,8 @@ _text_and_links = _text_and_links.replace(_old_promo, "").replace(
 # plain text: Holiday Hours block before Ongoing
 _hold = 'txt += ["GIFT HIGHLANDS:'
 assert _text_and_links.count(_hold) == 1
-_text_and_links = _text_and_links.replace(_hold, (
+if INCLUDE_HOLIDAY:
+  _text_and_links = _text_and_links.replace(_hold, (
     'txt += [rule, "HOLIDAY HOURS", rule, "", HOLIDAY_INTRO, ""]\n'
     'for _org, _items in HOLIDAY:\n'
     '    txt.append(_org.upper())\n'
