@@ -309,6 +309,15 @@ assert "Swingin" not in out and "Back-N-Black" not in out
 for m in re.finditer(r'src="https://visithighlandsnc\.github\.io/newsletter-assets/(\d{4}-\d\d-\d\d/[^"]+)"', out):
     assert os.path.exists(f"{ROOT}/{m.group(1)}"), m.group(1)
 
+# Cache-busting (Dec 22): several photos were replaced under the same file name, and browsers and the
+# GitHub Pages CDN kept showing the old ones. Tag every image from this issue's folder with a hash of its bytes.
+import hashlib
+def _bust(m):
+    rel = m.group(1)
+    h8 = hashlib.md5(open(f"{ROOT}/{rel}", "rb").read()).hexdigest()[:8]
+    return f'src="https://visithighlandsnc.github.io/newsletter-assets/{rel}?v={h8}"'
+out, _nb = re.subn(r'src="https://visithighlandsnc\.github\.io/newsletter-assets/(2026-12-24/[^"?]+)"', _bust, out)
+print("cache-busted", _nb)
 os.makedirs(f"{ROOT}/issues/{ISSUE}", exist_ok=True)
 open(f"{ROOT}/issues/{ISSUE}/newsletter.html", "w", encoding="utf-8").write(out)
 open(f"{ROOT}/preview/{ISSUE}.html", "w", encoding="utf-8").write(out)
