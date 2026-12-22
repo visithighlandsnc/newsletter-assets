@@ -209,6 +209,10 @@ ym = re.search(r'(<!-- START RECURRING LISTING: Yoga Highlands -->.*?Slow&nbsp;F
 out = out[:ym.end(1)] + "<br>No class December&nbsp;24." + out[ym.end(1):]
 ym = re.search(r'(<!-- START RECURRING LISTING: Yoga Highlands -->.*?Align&nbsp;\+&nbsp;Flow</strong>\n.*?)(\n</p>)', out, re.S)
 out = out[:ym.end(1)] + "<br>No class December&nbsp;26." + out[ym.end(1):]
+# Highlander: Madison wants the full name in the event title (Dec 22)
+out = out.replace(f"{GH}/2026-12-17/tr-title-hmhxmas.png", f"{ASSETS}/tr-title-hmhxmas.png")
+assert out.count("Christmas Day at Highlander") == 4, out.count("Christmas Day at Highlander")
+out = out.replace("Christmas Day at Highlander", "Christmas Day at Highlander Mountain House")
 # Spruce Interiors: Madison thinks Tuesday Tiles has ended (Dec 21), so drop the listing and its divider
 _s = out.index("<!-- START RECURRING LISTING: Spruce Interiors -->")
 _e = out.index("<!-- END RECURRING LISTING: Spruce Interiors -->") + len("<!-- END RECURRING LISTING: Spruce Interiors -->\n\n")
