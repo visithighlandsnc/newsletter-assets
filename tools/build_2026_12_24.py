@@ -265,18 +265,22 @@ _d = out.rindex("<tr>\n<!-- DIVIDER: short line between Ongoing listings -->", 0
 assert _s - _d < 600, _s - _d
 out = out[:_d] + out[_e:]
 
-# --- merch banner: keep last week's Gift Highlands banner (Madison asked for it back, Dec 22)
-assert 'banner-gift-highlands.jpg' in out
+# --- merch banner: winter version built in Canva (DAHed5L4HAo, "Winter Highlands Merch Banner"), Dec 22,
+# replacing last week's Gift Highlands now that Christmas is past
+sub1('<img alt="Gift Highlands: Highlands merch that makes the perfect Christmas gift." height="234" '
+     f'src="{GH}/2026-12-17/banner-gift-highlands.jpg"',
+     '<img alt="Winter Highlands: Highlands merch for cold mountain days, online and in store." height="233" '
+     f'src="{ASSETS}/banner-winter-highlands.jpg"')
 _old_promo = ('        "JUST LANDED: New Highlands merch, available online and in store.",\n'
               '        "Shop now: https://highlands-chamber-of-commerce.square.site/", "",\n')
 assert _old_promo in _text_and_links
 _text_and_links = _text_and_links.replace(_old_promo, "").replace(
     'txt += [rule, "ONGOING EVENTS", rule, ""]',
-    'txt += ["GIFT HIGHLANDS: Highlands merch that makes the perfect Christmas gift.", '
+    'txt += ["WINTER HIGHLANDS: Highlands merch for cold mountain days, online and in store.", '
     '"Shop now: https://highlands-chamber-of-commerce.square.site/", "", rule, "ONGOING EVENTS", rule, ""]')
 
 # plain text: Holiday Hours block before Ongoing
-_hold = 'txt += ["GIFT HIGHLANDS:'
+_hold = 'txt += ["WINTER HIGHLANDS:'
 assert _text_and_links.count(_hold) == 1
 if INCLUDE_HOLIDAY:
   _text_and_links = _text_and_links.replace(_hold, (
