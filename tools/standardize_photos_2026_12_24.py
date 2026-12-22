@@ -17,12 +17,12 @@ SRC = [  # (card number, output name, source file, anchor)
     (5, "std-05-hmhxmas.jpg", "2026-12-17/photo-grouse-xmas.jpg", 0.5),
     (6, "std-06-skate.jpg", "2026-12-03/photo-iceskate.jpg", 0.4),
     (7, "std-07-stubbornbull.jpg", "2026-12-24/cand-bull-champagne.png", 0.5),
-    (8, "std-08-hbnye.jpg", "2026-12-17/photo-hb-nye.jpg", 0.3),
+    (8, "std-08-hbnye.jpg", "2026-12-24/src-hbnye-lounge.jpg", 0.62),  # Madison asked for a better photo, Dec 22
     (9, "std-09-hmhnye.jpg", "2026-12-17/photo-grouse-nye.jpg", 0.5),
     (10, "std-10-buddha.jpg", "2026-12-17/photo-stubbornbuddha.jpg", 0.5),
     (11, "std-11-trailbornnye.jpg", "2026-12-17/photo-trailborn-nye.jpg", 0.5),
     (12, "std-12-oysters.jpg", "2026-12-17/photo-oysters.jpg", 0.5),
-    (13, "std-13-nydconcert.jpg", "2026-12-24/cand-hcwp-5dmg.jpg", 0.6),
+    (13, "std-13-nydconcert.jpg", "2026-12-24/src-nydconcert-bascomcootie.jpg", 0.5),  # Madison sent the flyer, Dec 22
     (14, "std-14-lovelocals.jpg", "2026-12-24/cand-14.jpg", 0.5),
     (15, "std-15-honeyjoon.jpg", "2026-12-24/cand-honeyjoon1.jpg", 0.5),
     (16, "std-16-naturalist.jpg", "2026-12-24/cand-GN8_6710.jpg", 0.5),
@@ -31,8 +31,8 @@ SRC = [  # (card number, output name, source file, anchor)
     (19, "std-19-balsam.jpg", "2026-12-24/cand-19.jpg", 0.3),
     (20, "std-20-botanical.jpg", "2026-12-24/photo-botanical.jpg", 0.5),
     (21, "std-21-bellamy.jpg", "2026-12-24/photo-bellamy.jpg", 0.15),
-    (22, "std-22-wildnew.jpg", "2026-12-24/cand-G1050258e.jpg", 0.5),
-    (23, "std-23-watson.jpg", "2026-12-24/photo-watson.jpg", 0.5),
+    (22, "std-22-wildnew.jpg", "2026-12-24/src-wildnew-firepit.jpg", 0.62),  # Madison asked for a fire pit, Dec 22
+    (23, "std-23-watson.jpg", "2026-12-24/src-watson-new.jpg", 0.25),  # Madison sent this photo, Dec 22
 ]
 
 
