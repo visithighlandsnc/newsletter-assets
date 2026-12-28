@@ -3,7 +3,7 @@ Highlands Chamber of Commerce
 
 View this email in your browser: *|ARCHIVE|*
 
-*|IF:FNAME|*Hi *|FNAME|*,*|ELSE:|*Hi there,*|END:IF|* Happy New Year’s Eve from all of us at the Chamber! Tonight you can skate until 1am at Founders Park, hear live music before a midnight champagne toast in the Hummingbird Lounge, or book a prix fixe dinner around town. Start 2027 tomorrow with an oyster roast at Highlander Mountain House or 70s and 80s hits from Bascom Cootie, then catch Honeyjoon at the PAC on Sunday. Later this month, the Land Trust has free winter hikes and art workshops and Walhalla PAC has a full calendar of concerts.
+*|IF:FNAME|*Hi *|FNAME|*,*|ELSE:|*Hi there,*|END:IF|* Happy New Year’s Eve from all of us at the Chamber! Tonight you can skate until 1am at Founders Park, hear live music before a midnight champagne toast in the Hummingbird Lounge, or book a prix fixe dinner around town. Start 2027 tomorrow with an oyster roast at Highlander Mountain House or 70s and 80s hits from Bascom Cootie, then catch Honeyjoon at the PAC on Sunday. Later in January, the Land Trust has free winter hikes and art workshops and Walhalla PAC has a full calendar of concerts.
 
 
 ========================================
@@ -113,6 +113,15 @@ Look for winter plants on a botany hike through the Land Trust’s future Trout 
 Register: https://docs.google.com/forms/d/e/1FAIpQLSehS9nf_L3c7RzUJqrfJck8Mzf4RyfkIU-nln17ozykgir42A/viewform
 
 
+BALSAM RANGE: AMERICAN ACOUSTIC BLUEGRASS
+Walhalla Performing Arts Center
+Saturday, January 9 | 7:30-9:30pm
+Walhalla Performing Arts Center | 101 N. E. Broad St, Walhalla, SC
+
+Hear Balsam Range, the Haywood County band named IBMA Entertainer of the Year in 2018, with 13 IBMA awards and a string of No. 1 bluegrass singles from albums like Mountain Voodoo and Kinetic Tone.
+Tickets: https://ci.ovationtix.com/36289/production/1266835?performanceId=11771317
+
+
 LINO BLOCK PRINTING
 Highlands-Cashiers Land Trust
 Wednesday, January 13 | 5:30-8:30pm
@@ -129,15 +138,6 @@ Online
 
 Explore abstract painting from home in an online class with Chris Groves through The Bascom, running through March 25 for painters with a year or two of experience. Registration is $695.
 Register: https://www.thebascom.org/all-events/events-by-age-group/adult/in-the-abstract-painting-online-with-chris-groves
-
-
-BALSAM RANGE: AMERICAN ACOUSTIC BLUEGRASS
-Walhalla Performing Arts Center
-Saturday, January 16 | 7:30-9:30pm
-Walhalla Performing Arts Center | 101 N. E. Broad St, Walhalla, SC
-
-Hear Balsam Range, the Haywood County band named IBMA Entertainer of the Year in 2018, with 13 IBMA awards and a string of No. 1 bluegrass singles from albums like Mountain Voodoo and Kinetic Tone.
-Tickets: https://ci.ovationtix.com/36289/production/1266835?performanceId=11771317
 
 
 BOTANICAL DRAWING WITH DAYNA WALTON
@@ -183,15 +183,6 @@ Highland Hiker | 601 Main St
 
 Meet other women in business for a drop-in hour at Highland Hiker to swap stories and support each other. It’s free, Chamber membership isn’t required, and the RSVP details are on the event page.
 Details: https://www.highlandschamber.org/event/e/3126/
-
-
-ALEX MILLER: KENTUCKY RAISED, COUNTRY MADE
-Walhalla Performing Arts Center
-Friday, January 29 | 7:30-9:30pm
-Walhalla Performing Arts Center | 101 N. E. Broad St, Walhalla, SC
-
-Hear Kentucky country singer Alex Miller, who went from American Idol in 2021 to a record deal and singles like “I’m Over You, So Get Over Me” and “Don’t Let the Barn Door Hit Ya.” Tickets are $39-59.
-Tickets: https://ci.ovationtix.com/36289/production/1273337?performanceId=11800544
 
 
 HIGHLANDS MERCH: Highlands merch for cold mountain days, online and in store.
