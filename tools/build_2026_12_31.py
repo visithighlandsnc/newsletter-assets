@@ -167,6 +167,11 @@ def _bust(m):
 
 out, _nb = re.subn(r'src="https://visithighlandsnc\.github\.io/newsletter-assets/(2026-12-31/[^"?]+)"', _bust, out)
 print("cache-busted", _nb)
+# Dec 28: Madison's new header (Downtown Highlands after a Big Snow) comes from Canva design DAHfCrMWOBM and
+# replaces 2026-12-31/header-clay.png when she uploads the folder, so its URL carries no hash of the old file.
+out, _k = re.subn(r'(src="https://visithighlandsnc\.github\.io/newsletter-assets/2026-12-31/header-clay\.png)\?v=[0-9a-f]+"',
+                  r'\1"', out)
+assert _k == 1
 os.makedirs(f"{ROOT}/issues/{ISSUE}", exist_ok=True)
 open(f"{ROOT}/issues/{ISSUE}/newsletter.html", "w", encoding="utf-8").write(out)
 open(f"{ROOT}/preview/{ISSUE}.html", "w", encoding="utf-8").write(out)
