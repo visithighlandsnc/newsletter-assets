@@ -23,7 +23,7 @@ src = open(f"{HERE}/build_2026_12_10.py", encoding="utf-8").read(); T = types.Mo
 exec(compile(src[:src.index("# --- edits to carried-over cards")], "h", "exec"), T.__dict__)
 A = f"https://visithighlandsnc.github.io/newsletter-assets/{D}"; T.ASSETS = A
 bust = lambda f: hashlib.md5(open(f"{ROOT}/{D}/{f}", "rb").read()).hexdigest()[:8]
-URL = "https://www.facebook.com/profile.php?id=61572771205225"
+URL = "https://www.facebook.com/events/1529826969250356/"
 TITLE, HOST, DATE = "New Year’s Eve at Western Carolina Brew and Wine", "Western Carolina Brew and Wine", "Thursday, December 31 | 4pm-12am"
 PLACE = "Western Carolina Brew and Wine | 454 Carolina Way"
 DESC = ("Welcome 2027 with live music, karaoke and heavy appetizers at Western Carolina Brew and Wine. "
