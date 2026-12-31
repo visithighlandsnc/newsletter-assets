@@ -16,8 +16,8 @@ SERIF, SANS = "Georgia,'Times New Roman',serif", "Arial,Helvetica,sans-serif"
 
 INTRO_TITLE = "A Clear View of the New Year"
 INTRO = [
-    "In January, you can see a Highlands that most of our summer guests never do. The leaves are down, the views are longer, and you might even find a parking spot on Main&nbsp;Street.",
-    "It’s a fine time to come up for a few days of winter hiking and dinners by the fire. This year we’re also raising a glass to Highlands Biological Station on its 100th birthday, and our new Experience Guide is ready whenever you’d like to start planning. Happy New Year, and we hope to see you on the&nbsp;mountain.",
+    "One of the pleasures of beginning the year in Highlands is seeing how much of the mountains is revealed once the leaves have fallen. A familiar drive through the Cullasaja Gorge offers views of the river and cliffs largely hidden in summer. These same mountains have fascinated generations of researchers at the Highlands Biological Station, which celebrates its centennial this&nbsp;year.",
+    "Town is a little quieter after the holidays, too, making winter an especially enjoyable time to return to familiar places and discover a few new favorites. Our 2027 Experience Guide has just arrived, and we hope it gives you some inspiration as you plan your next visit, perhaps in a season you’ve yet to&nbsp;experience.",
 ]
 IMG = A + "/"
 crop = lambda n, x, y: SV.replace("c_fill,h_560,q_80,w_560", f"c_fill,h_800,w_1200/c_crop,g_north_west,h_{n},w_{n},x_{x},y_{y}/c_scale,q_85,w_560")
