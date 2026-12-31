@@ -14,10 +14,9 @@ NATURAL, FOREST, HEMLOCK, OAK, SAND, BG = "#f2edde", "#1a2e22", "#2e5940", "#2e5
 MIST = "#d4be8a"; LABEL = "#826638"
 SERIF, SANS = "Georgia,'Times New Roman',serif", "Arial,Helvetica,sans-serif"
 
-INTRO_TITLE = "A New Year in Highlands"
+INTRO_TITLE = "A Clear View of the New Year"
 INTRO = [
-    "Happy New Year! If another trip to Highlands is on your list for 2027, this is a good place to start&nbsp;planning.",
-    "Our new Experience Guide is out, the leaves are down on the mountain trails, and Highlands Biological Station is celebrating its 100th&nbsp;year.",
+    "Before your calendar is full, come up the mountain and save a few days of 2027 for yourself. Watch the sunset from Sunset Rock with the dog beside you, or spend a morning learning to cast a fly. Follow a winter trail to blue ridgelines that were hidden behind leaves all summer. Then wander the Botanical Gardens at Highlands Biological Station, now in its 100th year. When you’re ready to plan the rest, open our new Experience Guide and begin the year with a clear view of&nbsp;Highlands.",
 ]
 IMG = A + "/"
 crop = lambda n, x, y: SV.replace("c_fill,h_560,q_80,w_560", f"c_fill,h_800,w_1200/c_crop,g_north_west,h_{n},w_{n},x_{x},y_{y}/c_scale,q_85,w_560")
@@ -132,7 +131,7 @@ def build():
     rows.append(f'<tr><td style="padding:0;font-size:0;line-height:0;"><img alt="Visit Highlands, January 2027. The latest from our corner of the Blue Ridge" '
                 f'height="444" src="{A}/header-v2.jpg" width="600" style="display:block;width:100%;max-width:600px;height:auto;border:0;font-family:{SANS};font-size:16px;color:{HEMLOCK};"></td></tr>')
     rows.append(f'<tr><td class="px" align="center" style="padding:14px 56px 22px;text-align:center;">'
-                + title_img("title-intro.png", INTRO_TITLE, 400, 2, True)
+                + title_img("title-intro-v2.png", INTRO_TITLE, 400, 2, True)
                 + f'<table role="presentation" align="center" cellpadding="0" cellspacing="0" width="160"><tr><td style="border-top:1px solid {SAND};font-size:0;line-height:0;height:1px;">&nbsp;</td></tr></table>'
                 + '<div style="height:16px;line-height:16px;font-size:0;">&nbsp;</div>'
                 + "".join(p(t, 17, 27, FOREST, 12, "center") for t in INTRO) + '</td></tr>')

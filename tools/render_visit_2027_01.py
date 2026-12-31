@@ -97,7 +97,7 @@ def logos():
 
 def titles():
     r = {}
-    r["intro"] = T["lead_title"]("title-intro.png", "A New Year in", "Highlands", 1040, 68)
+    r["intro"] = T["lead_title"]("title-intro-v2.png", "A Clear View of the", "New Year", 1040, 68)
     r["press"] = T["swash_title"]("title-press.png", "Talking About Our Town", 1040, 64, "center")
     for key, text in [("time", "Making Time for What Matters in 2027"),
                       ("branches", "The Beauty of Bare Branches"), ("century", "A Century of Discovering Highlands")]:
