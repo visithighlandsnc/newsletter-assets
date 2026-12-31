@@ -20,28 +20,28 @@ INTRO = [
     "Our new Experience Guide is out, the leaves are down on the mountain trails, and Highlands Biological Station is celebrating its 100th&nbsp;year.",
 ]
 IMG = A + "/"
+crop = lambda n, x, y: SV.replace("c_fill,h_560,q_80,w_560", f"c_fill,h_800,w_1200/c_crop,g_north_west,h_{n},w_{n},x_{x},y_{y}/c_scale,q_85,w_560")
 STORIES = [
     dict(key="guide", eyebrow="Just Released", title="Meet the 2027 Experience&nbsp;Guide",
          body="Our new guide is here, with waterfalls and trails, places to eat and stay, and stories about the people and places of Highlands. Read all of it online, or order a free print copy to keep at&nbsp;home.",
          button="Read the 2027 Guide", url="https://www.highlandschamber.org/experience-guide/",
          more=("Order a free print copy", "https://square.link/u/Zy3okKFd"),
-         src=IMG + "photo-guide.jpg", alt="Cover of the 2027 Visit Highlands Experience Guide, with Whiteside Mountain at sunrise"),
+         src=IMG + "guide-opening.gif", alt="Pages turning in the 2027 Visit Highlands Experience Guide"),
     dict(key="time", eyebrow="New Year, New Plans", title="Making Time for What Matters in&nbsp;2027",
-         body="Most of us start January wishing we&#8217;d done more of what we enjoy. Here are some ways to do it in Highlands this year: a private art lesson at The Bascom, your first day of fly fishing, drinks by the fire, or snow tubing with the&nbsp;family.",
+         body="Most of us start January wishing we&#8217;d done more of what we enjoy. Here are some ways to do it in Highlands this year: an evening at Sunset Rock with the dog, a private art lesson at The Bascom, your first day of fly fishing, or snow tubing with the&nbsp;family.",
          button="Plan Your Year", url="https://www.highlandschamber.org/articles/post/making-time-for-what-matters-in-2027/",
-         src=SV.replace("c_fill,h_560,q_80,w_560", "c_fill,h_800,w_800/c_crop,h_640,w_640,x_100,y_160/c_scale,q_80,w_560")
-             + "Highlander_Mountain_House_Holidays_Romantic_Fireside_476b0f66-6cb9-4b74-b00d-40a828c3d0f2.jpg",
-         alt="Couple having drinks by the fireplace at Highlander Mountain House in Highlands, North Carolina"),
+         src=crop(800, 285, 0) + "GN8_5709wideDog_c267c222-082d-498f-94e7-0da9af340639.jpg",
+         alt="Man and his dog watching the sunset from Sunset Rock in Highlands, North Carolina"),
     dict(key="branches", eyebrow="Long Range Views", title="The Beauty of Bare&nbsp;Branches",
-         body="Even if you&#8217;ve driven the Cullasaja Gorge dozens of times, you may be surprised in winter by how far below the road the river runs. We also have five hikes with long range views, including Sunset Rock, a 1.1 mile round trip near Main&nbsp;Street.",
+         body="Even if you&#8217;ve driven the Cullasaja Gorge dozens of times, you may be surprised in winter by how far below the road the river runs. We also have five hikes with long range views, including Satulah Mountain, a 3 mile round trip from&nbsp;downtown.",
          button="See the Five Hikes", url="https://www.highlandschamber.org/articles/post/the-beauty-of-bare-branches/",
-         src=SV + "Cullasaja_Falls_GN8_6853_cd68986e-f0d3-47f6-9ec1-2505c64fe899.jpg",
-         alt="Cullasaja Falls framed by bare hardwood trees near Highlands, North Carolina"),
+         src=crop(620, 240, 180) + "hikers_and_layered_mountain_view_highlands_52_bee21a7c-09f8-4f1a-bb3f-a70d91d10b0b.jpg",
+         alt="Couple looking out at Whiteside Mountain from Satulah Mountain in Highlands, North Carolina"),
     dict(key="century", eyebrow="100 Years of Science", title="A Century of Discovering&nbsp;Highlands",
          body="In the summer of 1927, a conversation at a picnic on Satulah Mountain led to Highlands Biological Station. Scientists still come here to study salamanders and rare plants, and you can walk the Botanical Gardens for free any day of the&nbsp;week.",
          button="Read the Story", url="https://www.highlandschamber.org/articles/post/a-century-of-discovering-highlands/",
-         src=IMG + "photo-century.jpg",
-         alt="Scientists and supporters at the June 1930 conference in Highlands. Photo from Highlands Biological Station"),
+         src=crop(740, 330, 60) + "Salamander_82f1dc3c-5eda-41b3-ae99-8b37da0f4857.jpg",
+         alt="Red salamander on moss in Highlands, North Carolina"),
 ]
 PRESS = [
     ("Embracing Adventure and Wellness in the Blue Ridge Mountains", "Ottawa Life Magazine",
@@ -113,20 +113,33 @@ def story(s, flip):
             + f'</tr></table></td></tr>\n<!-- END STORY: {s["key"]} -->')
 
 
+def feature(s):
+    """The lead story: full-width animated image with centered text below."""
+    btn = button(s["button"], s["url"]).replace("<table role=\"presentation\"", "<table role=\"presentation\" align=\"center\"", 1)
+    return (f'<!-- START STORY: {s["key"]} -->\n<tr><td style="padding:0 0 22px;font-size:0;line-height:0;">'
+            f'<a href="{s["url"]}"><img alt="{H.escape(s["alt"])}" height="432" src="{s["src"]}" width="600" '
+            f'style="display:block;width:100%;max-width:600px;height:auto;border:0;font-family:{SANS};font-size:13px;line-height:18px;color:{HEMLOCK};"></a></td></tr>'
+            f'<tr><td class="px" align="center" style="padding:0 64px 32px;text-align:center;">'
+            + p(s["eyebrow"], 11, 16, LABEL, 6, "center", SANS, "letter-spacing:2px;text-transform:uppercase;font-weight:bold;")
+            + title_img("title-guide-v2.png", s["title"], 400, 2, True)
+            + p(s["body"], 16, 25, FOREST, 16, "center") + btn
+            + p(f'<a href="{s["more"][1]}" style="color:{HEMLOCK};text-decoration:underline;">{s["more"][0]}</a>', 15, 22, HEMLOCK, 0, "center", extra="padding-top:12px;")
+            + f'</td></tr>\n<!-- END STORY: {s["key"]} -->')
+
+
 def build():
     rows = []
     rows.append(f'<tr><td style="padding:0;font-size:0;line-height:0;"><img alt="Visit Highlands, January 2027. The latest from our corner of the Blue Ridge" '
-                f'height="444" src="{A}/header.jpg" width="600" style="display:block;width:100%;max-width:600px;height:auto;border:0;font-family:{SANS};font-size:16px;color:{HEMLOCK};"></td></tr>')
+                f'height="444" src="{A}/header-v2.jpg" width="600" style="display:block;width:100%;max-width:600px;height:auto;border:0;font-family:{SANS};font-size:16px;color:{HEMLOCK};"></td></tr>')
     rows.append(f'<tr><td class="px" align="center" style="padding:14px 56px 22px;text-align:center;">'
                 + title_img("title-intro.png", INTRO_TITLE, 400, 2, True)
                 + f'<table role="presentation" align="center" cellpadding="0" cellspacing="0" width="160"><tr><td style="border-top:1px solid {SAND};font-size:0;line-height:0;height:1px;">&nbsp;</td></tr></table>'
                 + '<div style="height:16px;line-height:16px;font-size:0;">&nbsp;</div>'
                 + "".join(p(t, 17, 27, FOREST, 12, "center") for t in INTRO) + '</td></tr>')
-    rows.append(divider())
     for i, s in enumerate(STORIES):
         if i:
             rows.append(divider())
-        rows.append(story(s, i % 2 == 1))
+        rows.append(feature(s) if s["key"] == "guide" else story(s, i % 2 == 1))
     rows.append(divider())
     press = "".join(
         f'<tr><td align="center" style="padding:0 0 16px;text-align:center;">'

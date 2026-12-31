@@ -46,8 +46,8 @@ def header():
     k = 1.5 * 2                                            # draw at 2x, save 1200 wide
     W, Hh = 2400, round(592 * k)
     top, bot = curves()
-    ph = Image.open(f"{SRC}/whiteside.jpg").convert("RGB")
-    ph = ph.crop((0, 260, 1200, 260 + 518)).resize((W, 1036), Image.LANCZOS)
+    ph = Image.open(f"{ROOT}/2026-12-24/header-photo-bustbutt.jpg").convert("RGB")      # snowy falls on the Cullasaja
+    ph = ph.crop((0, 110, 1600, 110 + 691)).resize((W, 1036), Image.LANCZOS)
     im = Image.new("RGB", (W, Hh), NATURAL); im.paste(ph, (0, 0))
     d = ImageDraw.Draw(im)
     xs = [i * k for i in range(800)] + [W]
@@ -64,22 +64,7 @@ def header():
             d.text((x, y), c, font=f, fill=NATURAL, anchor="ls"); x += d.textlength(c, font=f) + tr
     tracked("•  JANUARY 2027  •", 1512, 68, 11)
     d.text((W / 2, 1620), "The latest from our corner of the Blue Ridge", font=ImageFont.truetype(SWASH, 64), fill=NATURAL, anchor="ms")
-    im.resize((1200, 888), Image.LANCZOS).save(f"{OUT}/header.jpg", quality=88, optimize=True)
-
-
-def guide():
-    c = Image.open(f"{ROOT}/guide-2027/hero.jpg").convert("RGB").crop((219, 501, 979, 1515))
-    h = 480; c = c.resize((round(760 * h / 1014), h), Image.LANCZOS)
-    im = Image.new("RGB", (560, 560), HEMLOCK)
-    x, y = (560 - c.width) // 2, 40
-    sh = Image.new("L", (560, 560), 0); ImageDraw.Draw(sh).rectangle([x + 6, y + 10, x + c.width + 6, y + h + 10], fill=120)
-    im.paste(FOREST, (0, 0), sh.filter(ImageFilter.GaussianBlur(10)))
-    im.paste(c, (x, y)); im.save(f"{OUT}/photo-guide.jpg", quality=88, optimize=True)
-
-
-def archive():
-    im = Image.open(f"{SRC}/conference-1930.jpg").convert("RGB").crop((362, 101, 978, 717))
-    im.resize((560, 560), Image.LANCZOS).save(f"{OUT}/photo-century.jpg", quality=88, optimize=True)
+    im.resize((1200, 888), Image.LANCZOS).save(f"{OUT}/header-v2.jpg", quality=88, optimize=True)
 
 
 def logos():
@@ -114,9 +99,10 @@ def titles():
     r = {}
     r["intro"] = T["lead_title"]("title-intro.png", "A New Year in", "Highlands", 1040, 68)
     r["press"] = T["swash_title"]("title-press.png", "Talking About Our Town", 1040, 64, "center")
-    for key, text in [("guide", "Meet the 2027 Experience Guide"), ("time", "Making Time for What Matters in 2027"),
+    for key, text in [("time", "Making Time for What Matters in 2027"),
                       ("branches", "The Beauty of Bare Branches"), ("century", "A Century of Discovering Highlands")]:
         r[key] = T["swash_title"](f"title-{key}.png", text, 456, 48)
+    r["guide"] = T["swash_title"]("title-guide-v2.png", "Meet the 2027 Experience Guide", 1040, 64, "center")
     for i, t in enumerate(["Embracing Adventure and Wellness|in the Blue Ridge Mountains",
                            "Travel with Terri to Highlands, North Carolina:|A Luxurious Escape in the Clouds",
                            "8 Southern Hotels for an Old-Fashioned Christmas"], 1):
@@ -125,4 +111,4 @@ def titles():
 
 
 if __name__ == "__main__":
-    header(); guide(); archive(); logos(); titles()
+    header(); logos(); titles()
