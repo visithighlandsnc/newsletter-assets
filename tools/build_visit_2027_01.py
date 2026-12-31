@@ -26,7 +26,7 @@ STORIES = [
          body="Our new guide is here, with waterfalls and trails, places to eat and stay, and stories about the people and places of Highlands. Read all of it online, or order a free print copy to keep at&nbsp;home.",
          button="Read the 2027 Guide", url="https://www.highlandschamber.org/experience-guide/",
          more=("Order a free print copy", "https://square.link/u/Zy3okKFd"),
-         src=IMG + "guide-opening.gif", alt="Pages turning in the 2027 Visit Highlands Experience Guide"),
+         src=IMG + "guide-opening-v2.gif", alt="Pages turning in the 2027 Visit Highlands Experience Guide"),
     dict(key="time", eyebrow="New Year, New Plans", title="Making Time for What Matters in&nbsp;2027",
          body="Most of us start January wishing we&#8217;d done more of what we enjoy. Here are some ways to do it in Highlands this year: an evening at Sunset Rock with the dog, a private art lesson at The Bascom, your first day of fly fishing, or snow tubing with the&nbsp;family.",
          button="Plan Your Year", url="https://www.highlandschamber.org/articles/post/making-time-for-what-matters-in-2027/",
@@ -117,7 +117,7 @@ def feature(s):
     """The lead story: full-width animated image with centered text below."""
     btn = button(s["button"], s["url"]).replace("<table role=\"presentation\"", "<table role=\"presentation\" align=\"center\"", 1)
     return (f'<!-- START STORY: {s["key"]} -->\n<tr><td style="padding:0 0 22px;font-size:0;line-height:0;">'
-            f'<a href="{s["url"]}"><img alt="{H.escape(s["alt"])}" height="432" src="{s["src"]}" width="600" '
+            f'<a href="{s["url"]}"><img alt="{H.escape(s["alt"])}" height="413" src="{s["src"]}" width="600" '
             f'style="display:block;width:100%;max-width:600px;height:auto;border:0;font-family:{SANS};font-size:13px;line-height:18px;color:{HEMLOCK};"></a></td></tr>'
             f'<tr><td class="px" align="center" style="padding:0 64px 32px;text-align:center;">'
             + p(s["eyebrow"], 11, 16, LABEL, 6, "center", SANS, "letter-spacing:2px;text-transform:uppercase;font-weight:bold;")
@@ -136,6 +136,7 @@ def build():
                 + f'<table role="presentation" align="center" cellpadding="0" cellspacing="0" width="160"><tr><td style="border-top:1px solid {SAND};font-size:0;line-height:0;height:1px;">&nbsp;</td></tr></table>'
                 + '<div style="height:16px;line-height:16px;font-size:0;">&nbsp;</div>'
                 + "".join(p(t, 17, 27, FOREST, 12, "center") for t in INTRO) + '</td></tr>')
+    rows.append(divider())
     for i, s in enumerate(STORIES):
         if i:
             rows.append(divider())
