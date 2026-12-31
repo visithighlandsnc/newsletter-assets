@@ -83,24 +83,31 @@ def archive():
 
 
 def logos():
-    """Each logo keeps its own colors on a rounded tile; 520x260, shown at 260x130."""
-    def tile(name, logo, bg, w):
-        big = Image.new("RGB", (520, 260), FOREST)
-        ImageDraw.Draw(big).rounded_rectangle([14, 14, 505, 245], 10, fill=bg)
-        logo = logo.resize((w, round(logo.height * w / logo.width)), Image.LANCZOS)
-        big.paste(logo, ((520 - w) // 2, (260 - logo.height) // 2), logo)
-        big.save(f"{OUT}/logo-{name}.png", optimize=True)
+    """White logos on a transparent background, 520x220, shown at 260x110 on the Forest panel."""
+    def save(name, logo, w):
+        logo = logo.crop(logo.getchannel("A").getbbox())
+        a = np.array(logo).astype(float); a[..., :3] *= a[..., 3:] / 255          # premultiply so edges stay clean
+        h = round(logo.height * w / logo.width)
+        ch = [np.array(Image.fromarray(a[..., i].astype("float32")).resize((w, h), Image.LANCZOS)) for i in range(4)]
+        al = np.clip(ch[3], 0, 255); d = np.maximum(al, 1) / 255
+        o = np.dstack([np.clip(c / d, 0, 255) for c in ch[:3]] + [al]).astype("uint8")
+        big = Image.new("RGBA", (520, 220), (255, 255, 255, 0))
+        big.paste(Image.fromarray(o, "RGBA"), ((520 - w) // 2, (220 - h) // 2))
+        big.save(f"{OUT}/logo-{name}-v2.png", optimize=True)
 
-    def cut(im):                                          # white background to transparent
-        a = np.array(im.convert("RGB")).astype(float)
-        al = 255 - a.min(2)
-        al = np.where(al < 14, 0, np.clip(al * 1.25, 0, 255)).astype("uint8")
-        o = im.convert("RGBA"); o.putalpha(Image.fromarray(al)); return o.crop(o.getchannel("A").getbbox())
-    tile("highland-peaks", svg(f"{SRC}/logo-highland-peaks.svg", 1000), HEMLOCK, 420)
+    def white(im):
+        """Dark ink becomes white, white paper becomes transparent, the gold on Laurel's butterfly stays gold."""
+        c = np.array(im.convert("RGB")).astype(float)
+        sat = c.max(2) - c.min(2); gold = np.clip((sat - 25) / 60, 0, 1)
+        ink = np.clip((255 - c.max(2)) / 195, 0, 1); ink[ink < .06] = 0
+        al = np.maximum(ink, gold)
+        rgb = 255 * (1 - gold[..., None]) + np.array([232, 176, 48]) * gold[..., None]
+        return Image.fromarray(np.dstack([rgb, al * 255]).astype("uint8"), "RGBA")
+    save("highland-peaks", svg(f"{SRC}/logo-highland-peaks.svg", 1500), 440)
     br = Image.open(f"{SRC}/logo-brysons.png").convert("RGBA")
     base = Image.new("RGBA", br.size, (255, 255, 255, 255)); base.alpha_composite(br)
-    tile("brysons", cut(base), NATURAL, 400)
-    tile("laurel", cut(Image.open(f"{SRC}/logo-laurel.jpg")), NATURAL, 430)
+    save("brysons", white(base), 430)
+    save("laurel", white(Image.open(f"{SRC}/logo-laurel.jpg")), 440)
 
 
 def titles():

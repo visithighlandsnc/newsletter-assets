@@ -140,7 +140,7 @@ def build():
                 + '</td></tr>\n<!-- END PRESS -->')
     cells = []
     for k, name, url in PARTNERS:
-        cells.append(f'<td class="logo" width="50%" align="center" style="padding:0;"><a href="{url}"><img alt="{H.escape(name)}" height="130" src="{A}/logo-{k}.png" width="260" '
+        cells.append(f'<td class="logo" width="50%" align="center" style="padding:0;"><a href="{url}"><img alt="{H.escape(name)}" height="110" src="{A}/logo-{k}-v2.png" width="260" '
                      f'style="display:block;width:260px;max-width:100%;height:auto;border:0;font-family:{SANS};font-size:13px;color:{NATURAL};"></a></td>')
     grid = ""
     for i in range(0, len(cells), 2):
