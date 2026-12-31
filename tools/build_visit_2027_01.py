@@ -28,7 +28,7 @@ STORIES = [
          more=("Order a free print copy", "https://square.link/u/Zy3okKFd"),
          src=IMG + "guide-opening-v2.gif", alt="Pages turning in the 2027 Visit Highlands Experience Guide"),
     dict(key="time", eyebrow="New Year, New Plans", title="Making Time for What Matters in&nbsp;2027",
-         body="If you’ve resolved to spend more time on what you love, we have a few suggestions. Take the dog up to Sunset Rock for the evening, book a private art lesson at The Bascom, or finally give fly fishing&nbsp;a&nbsp;try.",
+         body="Most of us can name something we meant to do last year. Maybe it was the art class you kept putting off, or the fly rod still waiting in the garage. This could be the year you take that lesson at The Bascom, learn to cast on a mountain river, or stay up on Sunset Rock with the dog until the light is&nbsp;gone.",
          button="Plan Your Year", url="https://www.highlandschamber.org/articles/post/making-time-for-what-matters-in-2027/",
          src=crop(800, 285, 0) + "GN8_5709wideDog_c267c222-082d-498f-94e7-0da9af340639.jpg",
          alt="Man and his dog watching the sunset from Sunset Rock in Highlands, North Carolina"),
