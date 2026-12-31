@@ -16,28 +16,29 @@ SERIF, SANS = "Georgia,'Times New Roman',serif", "Arial,Helvetica,sans-serif"
 
 INTRO_TITLE = "A Clear View of the New Year"
 INTRO = [
-    "Before your calendar is full, come up the mountain and save a few days of 2027 for yourself. Watch the sunset from Sunset Rock with the dog beside you, or spend a morning learning to cast a fly. Follow a winter trail to blue ridgelines that were hidden behind leaves all summer. Then wander the Botanical Gardens at Highlands Biological Station, now in its 100th year. When you’re ready to plan the rest, open our new Experience Guide and begin the year with a clear view of&nbsp;Highlands.",
+    "In January, you can see a Highlands that most of our summer guests never do. The leaves are down, the views are longer, and you might even find a parking spot on Main&nbsp;Street.",
+    "It’s a fine time to come up for a few days of winter hiking and dinners by the fire. This year we’re also raising a glass to Highlands Biological Station on its 100th birthday, and our new Experience Guide is ready whenever you’d like to start planning. Happy New Year, and we hope to see you on the&nbsp;mountain.",
 ]
 IMG = A + "/"
 crop = lambda n, x, y: SV.replace("c_fill,h_560,q_80,w_560", f"c_fill,h_800,w_1200/c_crop,g_north_west,h_{n},w_{n},x_{x},y_{y}/c_scale,q_85,w_560")
 STORIES = [
     dict(key="guide", eyebrow="Just Released", title="Meet the 2027 Experience&nbsp;Guide",
-         body="Our new guide is here, with waterfalls and trails, places to eat and stay, and stories about the people and places of Highlands. Read all of it online, or order a free print copy to keep at&nbsp;home.",
+         body="The 2027 guide has arrived, with our favorite waterfalls and trails, tables worth reserving, and a few stories even longtime visitors may not know. Read it online, or order a complimentary print copy for the coffee&nbsp;table.",
          button="Read the 2027 Guide", url="https://www.highlandschamber.org/experience-guide/",
          more=("Order a free print copy", "https://square.link/u/Zy3okKFd"),
          src=IMG + "guide-opening-v2.gif", alt="Pages turning in the 2027 Visit Highlands Experience Guide"),
     dict(key="time", eyebrow="New Year, New Plans", title="Making Time for What Matters in&nbsp;2027",
-         body="Most of us start January wishing we&#8217;d done more of what we enjoy. Here are some ways to do it in Highlands this year: an evening at Sunset Rock with the dog, a private art lesson at The Bascom, your first day of fly fishing, or snow tubing with the&nbsp;family.",
+         body="If you’ve resolved to spend more time on what you love, we have a few suggestions. Take the dog up to Sunset Rock for the evening, book a private art lesson at The Bascom, or finally give fly fishing&nbsp;a&nbsp;try.",
          button="Plan Your Year", url="https://www.highlandschamber.org/articles/post/making-time-for-what-matters-in-2027/",
          src=crop(800, 285, 0) + "GN8_5709wideDog_c267c222-082d-498f-94e7-0da9af340639.jpg",
          alt="Man and his dog watching the sunset from Sunset Rock in Highlands, North Carolina"),
     dict(key="branches", eyebrow="Long Range Views", title="The Beauty of Bare&nbsp;Branches",
-         body="Even if you&#8217;ve driven the Cullasaja Gorge dozens of times, you may be surprised in winter by how far below the road the river runs. We also have five hikes with long range views, including Satulah Mountain, a 3 mile round trip from&nbsp;downtown.",
+         body="You may know the Cullasaja Gorge by heart, but it’s another drive altogether in January, when you can see all the way down to the river. Bring your boots, too. We’ve picked five hikes with long views, including Satulah Mountain, 3&nbsp;miles round trip from&nbsp;downtown.",
          button="See the Five Hikes", url="https://www.highlandschamber.org/articles/post/the-beauty-of-bare-branches/",
          src=crop(620, 240, 180) + "hikers_and_layered_mountain_view_highlands_52_bee21a7c-09f8-4f1a-bb3f-a70d91d10b0b.jpg",
          alt="Couple looking out at Whiteside Mountain from Satulah Mountain in Highlands, North Carolina"),
     dict(key="century", eyebrow="100 Years of Science", title="A Century of Discovering&nbsp;Highlands",
-         body="In the summer of 1927, a conversation at a picnic on Satulah Mountain led to Highlands Biological Station. Scientists still come here to study salamanders and rare plants, and you can walk the Botanical Gardens for free any day of the&nbsp;week.",
+         body="Highlands Biological Station began with a conversation at a picnic on Satulah Mountain in the summer of 1927. A hundred years on, scientists still come to study our salamanders and rare plants, and the Botanical Gardens are free to explore any day of the&nbsp;week.",
          button="Read the Story", url="https://www.highlandschamber.org/articles/post/a-century-of-discovering-highlands/",
          src=crop(740, 330, 60) + "Salamander_82f1dc3c-5eda-41b3-ae99-8b37da0f4857.jpg",
          alt="Red salamander on moss in Highlands, North Carolina"),
